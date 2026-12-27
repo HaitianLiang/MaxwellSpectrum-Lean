@@ -1,0 +1,130 @@
+@maxwell_pinned_end_to_end : ∀ {n : ℕ} (hn : 3 ≤ n),
+  (∀ (T : ℝ),
+      0 < T →
+        IsProbabilityMeasure (maxwellMeasure hn T) ∧
+          ∀ (i : Fin n),
+            (∀ (r : ℝ), 0 < r → 0 < (terminal (prior hn T) hn (T / 2)).real (tube (ray i, 0) r)) ∧
+              ∀ (S : Set (State n)),
+                MeasurableSet S →
+                  Tendsto
+                    (fun r =>
+                      (experiment (prior hn T) hn (T / 2)).real (S ×ˢ tube (ray i, 0) r) /
+                        (terminal (prior hn T) hn (T / 2)).real (tube (ray i, 0) r))
+                    (𝓝[>] 0) (𝓝 ((maxwellMeasure hn T).real S))) ∧
+    (∀ᶠ (T : ℝ) in 𝓝[>] 0,
+        0 < physicalGap hn T ∧
+          IsGreatest
+              {s |
+                ∀ (f : Full n → ℝ),
+                  (ContDiff ℝ ∞ (f ∘ quotientPoint) ∧ ∃ R, 0 < R ∧ ∀ (x : Full n), R ≤ ‖x.2‖ → f x = 0) →
+                    s * ∫ (x : State n), (f ↑x - ∫ (y : State n), f ↑y ∂maxwellMeasure hn T) ^ 2 ∂maxwellMeasure hn T ≤
+                      ∑ u, ∫ (x : State n), deriv (fun a => f (curve hn x u a)) 0 ^ 2 ∂maxwellMeasure hn T}
+              (physicalGap hn T) ∧
+            ↑(formDomain hn T) = closure (coreSet hn T) ∧
+              (Function.Injective fun v => (valueMap hn T) ↑v) ∧
+                (∀ w ∈ closure (coreSet hn T),
+                    physicalGap hn T *
+                        ∫ (x : State n),
+                          (↑↑(w none) x - ∫ (y : State n), ↑↑(w none) y ∂maxwellMeasure hn T) ^ 2 ∂maxwellMeasure hn T ≤
+                      ∑ u, ∫ (x : State n), ↑↑(w (some u)) x ^ 2 ∂maxwellMeasure hn T) ∧
+                  (∀ (j : Fin n), 0 < ↑j → lowValue (Roots.inclusion hn T) ↑j = physicalGap hn T) ∧
+                    Module.finrank ℝ ↥(weakSpace (Roots.inclusion hn T) (physicalGap hn T)) = n - 1) ∧
+      Tendsto (fun T => T * log (physicalGap hn T)) (𝓝[>] 0) (𝓝 (-(1 / 4))) ∧
+        (∀ (j : ℝ → ℕ),
+            (∀ᶠ (T : ℝ) in 𝓝[>] 0, 0 < j T ∧ j T < n) →
+              Tendsto (fun T => T * log (lowValue (Roots.inclusion hn T) (j T))) (𝓝[>] 0) (𝓝 (-(1 / 4)))) ∧
+          (∀ (ε : ℝ),
+              0 < ε →
+                ∀ᶠ (T : ℝ) in 𝓝[>] 0,
+                  rexp ((-(1 / 4) - ε) / T) < physicalGap hn T ∧ physicalGap hn T < rexp ((-(1 / 4) + ε) / T)) ∧
+            ∃ δ,
+              0 < δ ∧
+                ∀ᶠ (T : ℝ) in 𝓝[>] 0,
+                  0 < physicalGap hn T ∧
+                    physicalGap hn T < 1 / (4 * rexp ((1 / 4 - δ) / T)) ∧
+                      ∀ (s : ℝ) (x : ↥(formDomain hn T)),
+                        WeakMode (Roots.inclusion hn T) s x →
+                          x ≠ 0 → 0 < s → s ≤ 1 / (4 * rexp ((1 / 4 - δ) / T)) → s = physicalGap hn T
+'MaxwellNetwork.Roots.maxwell_pinned_end_to_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+@maxwell_horizontal_end_to_end : ∀ {n : ℕ} (hn : 3 ≤ n),
+  (∀ᶠ (T : ℝ) in 𝓝[>] 0,
+      ↑(formDomain hn T) = closure (coreSet hn T) ∧
+        (Function.Injective fun v => (valueMap hn T) ↑v) ∧
+          0 < physicalGap hn T ∧
+            (∀ (f : Full n → ℝ), testClass f → physicalGap hn T * physicalVariance hn T f ≤ physicalEnergy hn T f) ∧
+              (∀ (r : ℝ),
+                  physicalGap hn T < r → ∃ f, testClass f ∧ physicalEnergy hn T f < r * physicalVariance hn T f) ∧
+                (∀ (j : Fin n), 0 < ↑j → lowValue (Roots.inclusion hn T) ↑j = physicalGap hn T) ∧
+                  Module.finrank ℝ ↥(weakSpace (Roots.inclusion hn T) (physicalGap hn T)) = n - 1) ∧
+    Tendsto (fun T => T * log (physicalGap hn T)) (𝓝[>] 0) (𝓝 (-(1 / 4))) ∧
+      ∀ (j : ℝ → ℕ),
+        (∀ᶠ (T : ℝ) in 𝓝[>] 0, 0 < j T ∧ j T < n) →
+          Tendsto (fun T => T * log (lowValue (Roots.inclusion hn T) (j T))) (𝓝[>] 0) (𝓝 (-(1 / 4)))
+'MaxwellNetwork.Roots.maxwell_horizontal_end_to_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+@maxwell_two_sided : ∀ {n : ℕ} (hn : 3 ≤ n) {ε : ℝ},
+  0 < ε →
+    ∀ᶠ (T : ℝ) in 𝓝[>] 0,
+      rexp ((-(1 / 4) - ε) / T) < physicalGap hn T ∧
+        physicalGap hn T < rexp ((-(1 / 4) + ε) / T) ∧
+          (∀ (f : Full n → ℝ), testClass f → physicalGap hn T * physicalVariance hn T f ≤ physicalEnergy hn T f) ∧
+            ∀ (r : ℝ), physicalGap hn T < r → ∃ f, testClass f ∧ physicalEnergy hn T f < r * physicalVariance hn T f
+'MaxwellNetwork.Roots.maxwell_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+@maxwell_isolated : ∀ {n : ℕ} (hn : 3 ≤ n),
+  ∃ δ,
+    0 < δ ∧
+      ∀ᶠ (T : ℝ) in 𝓝[>] 0,
+        0 < physicalGap hn T ∧
+          physicalGap hn T < 1 / (4 * rexp ((1 / 4 - δ) / T)) ∧
+            ∀ (s : ℝ) (x : ↥(formDomain hn T)),
+              WeakMode (Roots.inclusion hn T) s x →
+                x ≠ 0 → 0 < s → s ≤ 1 / (4 * rexp ((1 / 4 - δ) / T)) → s = physicalGap hn T
+'MaxwellNetwork.Roots.maxwell_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@maxwell_closable : ∀ {n : ℕ} (hn : 3 ≤ n),
+  ∀ᶠ (T : ℝ) in 𝓝[>] 0,
+    vertical hn T = ⊥ ∧ ↑(formDomain hn T) = closure (coreSet hn T) ∧ Function.Injective fun v => (valueMap hn T) ↑v
+'MaxwellNetwork.Roots.maxwell_closable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@maxwell_continuous_spectrum : ∀ {n : ℕ} (hn : 3 ≤ n),
+  (∀ᶠ (T : ℝ) in 𝓝[>] 0,
+      0 < physicalGap hn T ∧
+        (∀ (j : Fin n), 0 < ↑j → lowValue (Roots.inclusion hn T) ↑j = physicalGap hn T) ∧
+          Module.finrank ℝ ↥(weakSpace (Roots.inclusion hn T) (physicalGap hn T)) = n - 1) ∧
+    Tendsto (fun T => T * log (physicalGap hn T)) (𝓝[>] 0) (𝓝 (-(1 / 4))) ∧
+      ∀ (j : ℝ → ℕ),
+        (∀ᶠ (T : ℝ) in 𝓝[>] 0, 0 < j T ∧ j T < n) →
+          Tendsto (fun T => T * log (lowValue (Roots.inclusion hn T) (j T))) (𝓝[>] 0) (𝓝 (-(1 / 4)))
+'MaxwellNetwork.Roots.maxwell_continuous_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@arc_exterior : ∀ {n : ℕ} (hn : 3 ≤ n),
+  ∀ᶠ (T : ℝ) in 𝓝[>] 0,
+    ∀ (f : Full n → ℝ),
+      testClass f →
+        pulseExteriorTest f → secondMoment hn T f * (T / 2) ^ 5 ≤ 128 * (1 + 2 * arcCeiling n) * physicalEnergy hn T f
+'MaxwellNetwork.Roots.arc_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+@arc_weak : ∀ {n : ℕ} (hn : 3 ≤ n) {T : ℝ},
+  0 < T →
+    T / 2 ≤ 1 →
+      speed n (T / 2) ≤ 1 →
+        ∀ {f g : Full n → ℝ},
+          testClass f →
+            testClass g →
+              ∀ (u : Dir n), 0 ≤ ∫ (z : State n), arcForm hn (arcPenalty n (T / 2)) u f g ↑z ∂maxwellMeasure hn T
+'MaxwellNetwork.Roots.arc_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+@maxwell_pinning : ∀ {n : ℕ} (hn : 3 ≤ n) {T : ℝ},
+  0 < T →
+    ∀ (i : Fin n) (d : Coord n),
+      ∑ j, d j = 0 →
+        ∀ {S : Set (State n)},
+          MeasurableSet S →
+            Tendsto
+              (fun r =>
+                (experiment (prior hn T) hn (T / 2)).real (S ×ˢ tube (ray i + d, 0) r) /
+                  (terminal (prior hn T) hn (T / 2)).real (tube (ray i + d, 0) r))
+              (𝓝[>] 0) (𝓝 ((midBridge hn T (ray i + d, 0)).real S))
+'MaxwellNetwork.Roots.maxwell_pinning' depends on axioms: [propext, Classical.choice, Quot.sound]
+@arc_euler : ∀ {n : ℕ} {T : ℝ} {f : Full n → ℝ} (hn : 3 ≤ n),
+  0 < T →
+    T / 2 ≤ 1 →
+      speed n (T / 2) ≤ 1 →
+        testClass f →
+          pulseEuler hn T (pulseDiv f) ≤
+            ↑n * (16 * secondMoment hn T f) + 16 * arcPenalty n (T / 2) * physicalEnergy hn T f
+'MaxwellNetwork.Roots.arc_euler' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the version of this formal proof that you used, including its Git commit."
+type: software
+title: "Spectral gaps at a Maxwell point for coupled sub-Riemannian diffusions — Lean 4 formalization"
+authors:
+  - family-names: "Liang"
+    given-names: "Haitian"
+    affiliation: "Nankai University School of Mathematical Sciences"
+repository-code: "https://github.com/HaitianLiang/MaxwellSpectrum-Lean"
+keywords:
+  - "Lean 4"
+  - "sub-Riemannian diffusion"
+  - "spectral gap"
+  - "Maxwell point"
+  - "Poincaré inequality"
+abstract: "Formal proofs for the pinned joint midpoint law in the symmetric rotating-frame model, including the optimal Poincaré rate, the low variational levels, the multiplicity of the spectral gap and its small-time logarithmic asymptotics."
