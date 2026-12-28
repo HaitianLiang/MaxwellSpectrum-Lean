@@ -1,4 +1,5 @@
-import ArcPinned
+import AngularTheorem
+import SignalHeat
 
 /-! Check uniqueness of the pinned law and test the inequality with that law.
 Only the public result from ArcPinned is needed for the estimates. -/
@@ -63,3 +64,8 @@ example {n : ℕ} (hn : 3 ≤ n) :
 
 #check @MaxwellNetwork.Roots.arc_euler
 #print axioms MaxwellNetwork.Roots.arc_euler
+
+#check @MaxwellNetwork.Roots.Angular.angular_reduction
+#print axioms MaxwellNetwork.Roots.Angular.angular_reduction
+#check @MaxwellNetwork.Roots.maxwell_directional_correlations
+#print axioms MaxwellNetwork.Roots.maxwell_directional_correlations

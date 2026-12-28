@@ -128,3 +128,25 @@
           pulseEuler hn T (pulseDiv f) ≤
             ↑n * (16 * secondMoment hn T f) + 16 * arcPenalty n (T / 2) * physicalEnergy hn T f
 'MaxwellNetwork.Roots.arc_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Angular.angular_reduction : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q] [inst_1 : ChartedSpace (Coord d) Q]
+  {ℓ : ℝ} {E : ℝ → Type u_2} {G : ℝ → Type u_3} [inst_2 : (t : ℝ) → NormedAddCommGroup (E t)]
+  [inst_3 : (t : ℝ) → InnerProductSpace ℝ (E t)] [inst_4 : ∀ (t : ℝ), CompleteSpace (E t)]
+  [inst_5 : (t : ℝ) → NormedAddCommGroup (G t)] [inst_6 : (t : ℝ) → InnerProductSpace ℝ (G t)] [inst_7 : CompactSpace Q]
+  [inst_8 : IsManifold (modelWithCornersSelf ℝ (Coord d)) ∞ Q] (A : Angular.Cover Q d n ℓ)
+  (L : (t : ℝ) → E t →L[ℝ] G t),
+  2 ≤ n →
+    0 < ℓ →
+      ∀ {k : ℝ → ℝ},
+        Angular.SubexpLoss k →
+          (∀ᶠ (t : ℝ) in 𝓝[>] 0, Nonempty (Angular.Averaging A (L t) t (k t))) →
+            (∃ k',
+                Angular.SubexpLoss k' ∧
+                  ∀ᶠ (t : ℝ) in 𝓝[>] 0,
+                    IsolatedCluster (L t) n (1 / k' t) ∧
+                      ∀ (V : Angular.Averaging A (L t) t (k t)), V.FullBand (1 / k' t)) ∧
+              Tendsto (fun t => t * log (lowValue (L t) 1)) (𝓝[>] 0) (𝓝 (-(ℓ ^ 2 / 2)))
+'MaxwellNetwork.Roots.Angular.angular_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@maxwell_directional_correlations : ∀ {n : ℕ} (hn : 3 ≤ n) (a b : Vertices n),
+  ∑ i, b i = 0 →
+    Tendsto (fun T => ⨆ s, |midpointCorrelation hn T (↑s) a b - rexp (-↑s) / ↑n * ∑ i, a i * b i|) (𝓝[>] 0) (𝓝 0)
+'MaxwellNetwork.Roots.maxwell_directional_correlations' depends on axioms: [propext, Classical.choice, Quot.sound]

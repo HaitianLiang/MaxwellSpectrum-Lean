@@ -13,4 +13,4 @@ keywords:
   - "spectral gap"
   - "Maxwell point"
   - "Poincaré inequality"
-abstract: "Formal proofs for the pinned joint midpoint law in the symmetric rotating-frame model, including the optimal Poincaré rate, the low variational levels, the multiplicity of the spectral gap and its small-time logarithmic asymptotics."
+abstract: "Lean proofs of the pinned midpoint spectral gap, an abstract spectral reduction by angular averaging on flat tori and uniform limits for directional correlations."

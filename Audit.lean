@@ -632,6 +632,24 @@ import ArcWeights
 import ArcClosure
 import ArcClosed
 import ArcPinned
+import Observation
+import TwoTransitive
+import ObservedBand
+import NormalLaw
+import NormalCrossing
+import FlatAngular
+import AngularPairs
+import AngularBumps
+import AngularTail
+import CoreAverage
+import CoreReduction
+import AngularLimit
+import AngularTheorem
+import Channel
+import Signal
+import SignalModes
+import SignalFit
+import SignalHeat
 
 /-! All named public theorems, functions, structures and instances in this project. -/
 #print axioms SharpGate.beta
@@ -4972,3 +4990,129 @@ import ArcPinned
 #print axioms MaxwellNetwork.Roots.maxwell_closable
 #print axioms MaxwellNetwork.Roots.maxwell_horizontal_end_to_end
 #print axioms MaxwellNetwork.Roots.maxwell_pinned_end_to_end
+#print axioms BridgeSpectrum.Observation
+#print axioms BridgeSpectrum.Observation.mass_control
+#print axioms BridgeSpectrum.Observation.errorBound
+#print axioms BridgeSpectrum.Observation.compact_estimate
+#print axioms BridgeSpectrum.Observation.attain
+#print axioms BridgeSpectrum.Observation.within
+#print axioms BridgeSpectrum.Observation.no_extra
+#print axioms BridgeSpectrum.Observation.advance
+#print axioms BridgeSpectrum.Observation.exclusion
+#print axioms BridgeSpectrum.Observation.build_modes
+#print axioms BridgeSpectrum.permuteObs
+#print axioms BridgeSpectrum.DoubleAction
+#print axioms BridgeSpectrum.Observation.bij
+#print axioms BridgeSpectrum.Observation.coords
+#print axioms BridgeSpectrum.Observation.weighted
+#print axioms BridgeSpectrum.Observation.matrix
+#print axioms BridgeSpectrum.Observation.high
+#print axioms BridgeSpectrum.Observation.apply_matrix
+#print axioms BridgeSpectrum.Observation.commutes
+#print axioms BridgeSpectrum.Observation.diagonal
+#print axioms BridgeSpectrum.IsolatedCluster
+#print axioms BridgeSpectrum.Observation.count
+#print axioms BridgeSpectrum.Observation.zero
+#print axioms BridgeSpectrum.Observation.drift
+#print axioms BridgeSpectrum.Observation.spread
+#print axioms BridgeSpectrum.Observation.reduction
+#print axioms MaxwellNetwork.Roots.Angular.speedIntegral
+#print axioms MaxwellNetwork.Roots.Angular.finite_speed
+#print axioms MaxwellNetwork.Roots.Angular.twin
+#print axioms MaxwellNetwork.Roots.Angular.twin_pres
+#print axioms MaxwellNetwork.Roots.Angular.twin_split
+#print axioms MaxwellNetwork.Roots.Angular.segment
+#print axioms MaxwellNetwork.Roots.Angular.closest
+#print axioms MaxwellNetwork.Roots.Angular.translated
+#print axioms MaxwellNetwork.Roots.Angular.translate_bound
+#print axioms MaxwellNetwork.Roots.Angular.path
+#print axioms MaxwellNetwork.Roots.Angular.vel
+#print axioms MaxwellNetwork.Roots.Angular.path_deriv
+#print axioms MaxwellNetwork.Roots.Angular.velocity
+#print axioms MaxwellNetwork.Roots.Angular.run
+#print axioms MaxwellNetwork.Roots.Angular.jump
+#print axioms MaxwellNetwork.Roots.Angular.crossing
+#print axioms MaxwellNetwork.Roots.Angular.Cover
+#print axioms MaxwellNetwork.Roots.Angular.Cover.tests
+#print axioms MaxwellNetwork.Roots.Angular.Cover.fee
+#print axioms MaxwellNetwork.Roots.Angular.Cover.fee_nonneg
+#print axioms MaxwellNetwork.Roots.Angular.Cover.fee_cont
+#print axioms MaxwellNetwork.Roots.Angular.Cover.fee_deck
+#print axioms MaxwellNetwork.Roots.Angular.Cover.bounded
+#print axioms MaxwellNetwork.Roots.Angular.Cover.sample
+#print axioms MaxwellNetwork.Roots.Angular.Cover.sample_cont
+#print axioms MaxwellNetwork.Roots.Angular.Cover.mem
+#print axioms MaxwellNetwork.Roots.Angular.Cover.grad_mem
+#print axioms MaxwellNetwork.Roots.Angular.Cover.means
+#print axioms MaxwellNetwork.Roots.Angular.Cover.square
+#print axioms MaxwellNetwork.Roots.Angular.Cover.grad
+#print axioms MaxwellNetwork.Roots.Angular.Cover.mass
+#print axioms MaxwellNetwork.Roots.Angular.Cover.cost
+#print axioms MaxwellNetwork.Roots.Angular.Cover.sq0
+#print axioms MaxwellNetwork.Roots.Angular.Cover.grad0
+#print axioms MaxwellNetwork.Roots.Angular.Cover.jensen
+#print axioms MaxwellNetwork.Roots.Angular.Cover.scaled
+#print axioms MaxwellNetwork.Roots.Angular.Cover.two_copy
+#print axioms MaxwellNetwork.Roots.Angular.Cover.factor
+#print axioms MaxwellNetwork.Roots.Angular.Cover.factor0
+#print axioms MaxwellNetwork.Roots.Angular.Cover.pair
+#print axioms MaxwellNetwork.Roots.Angular.Cover.mass_le
+#print axioms MaxwellNetwork.Roots.Angular.Cover.difference
+#print axioms MaxwellNetwork.Roots.Angular.Cover.blend
+#print axioms MaxwellNetwork.Roots.Angular.Cover.blend_val
+#print axioms MaxwellNetwork.Roots.Angular.Cover.blend_fee
+#print axioms MaxwellNetwork.Roots.Angular.Cover.plateau
+#print axioms MaxwellNetwork.Roots.Angular.Cover.cutoffs
+#print axioms MaxwellNetwork.Roots.Angular.Cover.normal_moment
+#print axioms MaxwellNetwork.Roots.Angular.Cover.radius
+#print axioms MaxwellNetwork.Roots.Angular.Cover.sample_tail
+#print axioms MaxwellNetwork.Roots.Angular.Cover.trial
+#print axioms MaxwellNetwork.Roots.Angular.Averaging
+#print axioms MaxwellNetwork.Roots.Angular.Averaging.split_norm
+#print axioms MaxwellNetwork.Roots.Angular.Averaging.controls
+#print axioms MaxwellNetwork.Roots.Angular.Averaging.extend
+#print axioms MaxwellNetwork.Roots.Angular.Averaging.equivariant
+#print axioms MaxwellNetwork.Roots.Angular.Averaging.loss
+#print axioms MaxwellNetwork.Roots.Angular.Averaging.loss_one
+#print axioms MaxwellNetwork.Roots.Angular.Averaging.core_fast
+#print axioms MaxwellNetwork.Roots.Angular.Averaging.observe
+#print axioms MaxwellNetwork.Roots.Angular.Averaging.recover_trial
+#print axioms MaxwellNetwork.Roots.Angular.Averaging.fixed
+#print axioms MaxwellNetwork.Roots.Angular.SubexpLoss
+#print axioms MaxwellNetwork.Roots.Angular.SubexpLoss.scaled
+#print axioms MaxwellNetwork.Roots.Angular.threshold
+#print axioms MaxwellNetwork.Roots.Angular.subexp_threshold
+#print axioms MaxwellNetwork.Roots.Angular.bounds_eventually
+#print axioms MaxwellNetwork.Roots.Angular.spectral_reduction
+#print axioms MaxwellNetwork.Roots.Angular.Averaging.kernel
+#print axioms MaxwellNetwork.Roots.Angular.Averaging.FullBand
+#print axioms MaxwellNetwork.Roots.Angular.Averaging.full
+#print axioms MaxwellNetwork.Roots.Angular.angular_reduction
+#print axioms MaxwellNetwork.Roots.channel
+#print axioms MaxwellNetwork.Roots.score_range
+#print axioms MaxwellNetwork.Roots.channel_range
+#print axioms MaxwellNetwork.Roots.channel_mem
+#print axioms MaxwellNetwork.Roots.channelL2
+#print axioms MaxwellNetwork.Roots.response
+#print axioms MaxwellNetwork.Roots.channel_centre
+#print axioms MaxwellNetwork.Roots.channel_near
+#print axioms MaxwellNetwork.Roots.channel_l2_limit
+#print axioms MaxwellNetwork.Roots.normalizedSignal
+#print axioms MaxwellNetwork.Roots.signal_covariance
+#print axioms MaxwellNetwork.Roots.step_centered
+#print axioms MaxwellNetwork.Roots.signalError
+#print axioms MaxwellNetwork.Roots.signal_limit
+#print axioms MaxwellNetwork.Roots.signal_distance
+#print axioms MaxwellNetwork.Roots.split_low_signal
+#print axioms MaxwellNetwork.Roots.positive_signal
+#print axioms MaxwellNetwork.Roots.response_fit
+#print axioms MaxwellNetwork.Roots.leakageFactor
+#print axioms MaxwellNetwork.Roots.leakage_limit
+#print axioms MaxwellNetwork.Roots.signal_recover
+#print axioms MaxwellNetwork.Roots.signal_recover_eventually
+#print axioms MaxwellNetwork.Roots.midpointHeat
+#print axioms MaxwellNetwork.Roots.midpoint_contract
+#print axioms MaxwellNetwork.Roots.midpoint_on_mode
+#print axioms MaxwellNetwork.Roots.midpointCorrelation
+#print axioms MaxwellNetwork.Roots.contraction_signal_bound
+#print axioms MaxwellNetwork.Roots.maxwell_directional_correlations

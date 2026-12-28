@@ -9554,3 +9554,784 @@ MaxwellNetwork.Roots.arc_trig_side : ∀ (x y a p : ℝ),
                         BridgeSpectrum.WeakMode (MaxwellNetwork.Roots.inclusion hn T) s x →
                           x ≠ 0 →
                             0 < s → s ≤ 1 / (4 * Real.exp ((1 / 4 - δ) / T)) → s = MaxwellNetwork.Roots.physicalGap hn T
+@BridgeSpectrum.Observation : {D : Type u_1} →
+  {H : Type u_2} →
+    [inst : NormedAddCommGroup D] →
+      [inst_1 : InnerProductSpace ℝ D] →
+        [inst_2 : NormedAddCommGroup H] →
+          [inst_3 : InnerProductSpace ℝ H] →
+            (D →L[ℝ] H) →
+              (K' : Type u_3) → [inst : NormedAddCommGroup K'] → [inst : NormedSpace ℝ K'] → ℝ → Type (max u_1 u_3)
+@BridgeSpectrum.Observation.mass_control : ∀ {D : Type u_1} {H : Type u_2} {K : Type u_3} [inst : NormedAddCommGroup D]
+  [inst_1 : InnerProductSpace ℝ D] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H]
+  [inst_4 : NormedAddCommGroup K] [inst_5 : NormedSpace ℝ K] {L : D →L[ℝ] H} {b r : ℝ}
+  (C : BridgeSpectrum.Observation L K b),
+  (∀ (x : D), 0 ≤ BridgeSpectrum.energy L x) →
+    b * r ≤ 1 / 4 → ∀ (x : D), ‖L x‖ ^ 2 ≤ 8 * b * ‖C.P x‖ ^ 2 + 8 * b * (BridgeSpectrum.energy L x - r * ‖L x‖ ^ 2)
+BridgeSpectrum.Observation.errorBound : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ
+@BridgeSpectrum.Observation.compact_estimate : ∀ {D : Type u_1} {H : Type u_2} {K : Type u_3}
+  [inst : NormedAddCommGroup D] [inst_1 : InnerProductSpace ℝ D] [inst_2 : NormedAddCommGroup H]
+  [inst_3 : InnerProductSpace ℝ H] [inst_4 : NormedAddCommGroup K] [inst_5 : NormedSpace ℝ K] {L : D →L[ℝ] H} {b r : ℝ}
+  {W : Submodule ℝ D} (C : BridgeSpectrum.Observation L K b),
+  (∀ (x : D), 0 ≤ BridgeSpectrum.energy L x) →
+    0 ≤ r →
+      b * r ≤ 1 / 4 →
+        (∀ x ∈ W, r * ‖L x‖ ^ 2 ≤ BridgeSpectrum.energy L x) →
+          ∀ {x y : D},
+            x ∈ W →
+              y ∈ W →
+                ‖L x‖ = 1 →
+                  ‖L y‖ = 1 →
+                    dist x y ^ 2 ≤
+                      BridgeSpectrum.Observation.errorBound b r (BridgeSpectrum.energy L x) (BridgeSpectrum.energy L y)
+                        (dist (C.P x) (C.P y))
+@BridgeSpectrum.Observation.attain : ∀ {D : Type u_1} {H : Type u_2} {K : Type u_3} [inst : NormedAddCommGroup D]
+  [inst_1 : InnerProductSpace ℝ D] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H]
+  [inst_4 : NormedAddCommGroup K] [inst_5 : NormedSpace ℝ K] {L : D →L[ℝ] H} {b : ℝ} {W : Submodule ℝ D}
+  [inst_6 : CompleteSpace D] [inst_7 : FiniteDimensional ℝ K],
+  BridgeSpectrum.Observation L K b →
+    (∀ (x : D), 0 ≤ BridgeSpectrum.energy L x) →
+      IsClosed ↑W →
+        (BridgeSpectrum.shell L W).Nonempty →
+          b * sInf (BridgeSpectrum.shell L W) ≤ 1 / 4 →
+            ∃ x ∈ W, ‖L x‖ = 1 ∧ BridgeSpectrum.energy L x = sInf (BridgeSpectrum.shell L W)
+@BridgeSpectrum.Observation.within : ∀ {D : Type u_1} {H : Type u_2} {K : Type u_3} [inst : NormedAddCommGroup D]
+  [inst_1 : InnerProductSpace ℝ D] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H]
+  [inst_4 : NormedAddCommGroup K] [inst_5 : NormedSpace ℝ K] {L : D →L[ℝ] H} {b s : ℝ}
+  (C : BridgeSpectrum.Observation L K b),
+  s ≤ 1 / (4 * b) → ∀ {x : D}, BridgeSpectrum.energy L x ≤ s * ‖L x‖ ^ 2 → C.P x = 0 → x = 0
+@BridgeSpectrum.Observation.no_extra : ∀ {D : Type u_1} {H : Type u_2} {K : Type u_3} [inst : NormedAddCommGroup D]
+  [inst_1 : InnerProductSpace ℝ D] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H]
+  [inst_4 : NormedAddCommGroup K] [inst_5 : NormedSpace ℝ K] {L : D →L[ℝ] H} {b r : ℝ} {k : ℕ}
+  [inst_6 : FiniteDimensional ℝ K],
+  BridgeSpectrum.Observation L K b →
+    r ∈ BridgeSpectrum.bounds (↑L) (BridgeSpectrum.energy L) k → r ≤ 1 / (4 * b) → k ≤ Module.finrank ℝ K
+@BridgeSpectrum.Observation.advance : ∀ {D : Type u_1} {H : Type u_2} {K : Type u_3} [inst : NormedAddCommGroup D]
+  [inst_1 : InnerProductSpace ℝ D] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H]
+  [inst_4 : NormedAddCommGroup K] [inst_5 : NormedSpace ℝ K] {L : D →L[ℝ] H} {b s : ℝ} {n k : ℕ},
+  BridgeSpectrum.Modes L s n →
+    ∀ [inst_6 : CompleteSpace D] [inst_7 : FiniteDimensional ℝ K],
+      BridgeSpectrum.Observation L K b →
+        (∀ (x : D), 0 ≤ BridgeSpectrum.energy L x) →
+          b * s ≤ 1 / 4 →
+            n < k →
+              s ∈ BridgeSpectrum.bounds (↑L) (BridgeSpectrum.energy L) k → Nonempty (BridgeSpectrum.Modes L s (n + 1))
+@BridgeSpectrum.Observation.exclusion : ∀ {D : Type u_1} {H : Type u_2} {K : Type u_3} [inst : NormedAddCommGroup D]
+  [inst_1 : InnerProductSpace ℝ D] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H]
+  [inst_4 : NormedAddCommGroup K] [inst_5 : NormedSpace ℝ K] {L : D →L[ℝ] H} {b s : ℝ} {n : ℕ}
+  (F : BridgeSpectrum.Modes L s n) [inst_6 : FiniteDimensional ℝ K],
+  BridgeSpectrum.Observation L K b →
+    s ≤ 1 / (4 * b) →
+      Module.finrank ℝ K = n →
+        ∀ {x : D}, x ∈ BridgeSpectrum.rest L F.v → x ≠ 0 → 1 / (4 * b) * ‖L x‖ ^ 2 < BridgeSpectrum.energy L x
+@BridgeSpectrum.Observation.build_modes : ∀ {D : Type u_1} {H : Type u_2} {K : Type u_3} [inst : NormedAddCommGroup D]
+  [inst_1 : InnerProductSpace ℝ D] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H]
+  [inst_4 : NormedAddCommGroup K] [inst_5 : NormedSpace ℝ K] {L : D →L[ℝ] H} {b s : ℝ} {k : ℕ}
+  [inst_6 : CompleteSpace D] [inst_7 : FiniteDimensional ℝ K],
+  BridgeSpectrum.Observation L K b →
+    (∀ (x : D), 0 ≤ BridgeSpectrum.energy L x) →
+      b * s ≤ 1 / 4 →
+        s ∈ BridgeSpectrum.bounds (↑L) (BridgeSpectrum.energy L) k → ∀ n ≤ k, Nonempty (BridgeSpectrum.Modes L s n)
+@BridgeSpectrum.permuteObs : {n : ℕ} → Equiv.Perm (Fin n) → BridgeSpectrum.Coeff n →ₗ[ℝ] BridgeSpectrum.Coeff n
+@BridgeSpectrum.DoubleAction : {n : ℕ} →
+  {D : Type u_1} →
+    {H : Type u_2} →
+      [inst : NormedAddCommGroup D] →
+        [inst_1 : InnerProductSpace ℝ D] →
+          [inst_2 : NormedAddCommGroup H] →
+            [inst_3 : InnerProductSpace ℝ H] → (D →L[ℝ] H) → (D →L[ℝ] BridgeSpectrum.Coeff n) → Prop
+@BridgeSpectrum.Observation.bij : ∀ {n : ℕ} {D : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup D]
+  [inst_1 : InnerProductSpace ℝ D] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] {L : D →L[ℝ] H}
+  {b s : ℝ} (C : BridgeSpectrum.Observation L (BridgeSpectrum.Coeff n) b) (F : BridgeSpectrum.Modes L s n),
+  s ≤ 1 / (4 * b) → Function.Bijective ⇑(↑C.P ∘ₗ BridgeSpectrum.combine F.v)
+@BridgeSpectrum.Observation.coords : {n : ℕ} →
+  {D : Type u_1} →
+    {H : Type u_2} →
+      [inst : NormedAddCommGroup D] →
+        [inst_1 : InnerProductSpace ℝ D] →
+          [inst_2 : NormedAddCommGroup H] →
+            [inst_3 : InnerProductSpace ℝ H] →
+              {L : D →L[ℝ] H} →
+                {b s : ℝ} →
+                  BridgeSpectrum.Observation L (BridgeSpectrum.Coeff n) b →
+                    BridgeSpectrum.Modes L s n → s ≤ 1 / (4 * b) → BridgeSpectrum.Coeff n ≃ₗ[ℝ] BridgeSpectrum.Coeff n
+@BridgeSpectrum.Observation.weighted : {n : ℕ} →
+  (Fin n → BridgeSpectrum.Coeff n) → BridgeSpectrum.Coeff n →ₗ[ℝ] BridgeSpectrum.Coeff n
+@BridgeSpectrum.Observation.matrix : {n : ℕ} →
+  {D : Type u_1} →
+    {H : Type u_2} →
+      [inst : NormedAddCommGroup D] →
+        [inst_1 : InnerProductSpace ℝ D] →
+          [inst_2 : NormedAddCommGroup H] →
+            [inst_3 : InnerProductSpace ℝ H] →
+              {L : D →L[ℝ] H} →
+                {b s : ℝ} →
+                  BridgeSpectrum.Observation L (BridgeSpectrum.Coeff n) b →
+                    BridgeSpectrum.Modes L s n → s ≤ 1 / (4 * b) → BridgeSpectrum.Coeff n →ₗ[ℝ] BridgeSpectrum.Coeff n
+@BridgeSpectrum.Observation.high : ∀ {n : ℕ} {D : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup D]
+  [inst_1 : InnerProductSpace ℝ D] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] {L : D →L[ℝ] H}
+  {b s : ℝ},
+  BridgeSpectrum.Observation L (BridgeSpectrum.Coeff n) b →
+    ∀ (F : BridgeSpectrum.Modes L s n) {x : D},
+      x ∈ BridgeSpectrum.rest L F.v → x ≠ 0 → s ≤ 1 / (4 * b) → 1 / (4 * b) * ‖L x‖ ^ 2 < BridgeSpectrum.energy L x
+@BridgeSpectrum.Observation.apply_matrix : ∀ {n : ℕ} {D : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup D]
+  [inst_1 : InnerProductSpace ℝ D] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] {L : D →L[ℝ] H}
+  {b r s : ℝ} (C : BridgeSpectrum.Observation L (BridgeSpectrum.Coeff n) b) (F : BridgeSpectrum.Modes L s n)
+  (hs : s ≤ 1 / (4 * b)) {x : D}, r ≤ 1 / (4 * b) → BridgeSpectrum.WeakMode L r x → (C.matrix F hs) (C.P x) = r • C.P x
+@BridgeSpectrum.Observation.commutes : ∀ {n : ℕ} {D : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup D]
+  [inst_1 : InnerProductSpace ℝ D] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] {L : D →L[ℝ] H}
+  {b s : ℝ} (C : BridgeSpectrum.Observation L (BridgeSpectrum.Coeff n) b) (F : BridgeSpectrum.Modes L s n)
+  (hs : s ≤ 1 / (4 * b)) (σ : Equiv.Perm (Fin n)) (U : D ≃ₗᵢ[ℝ] D),
+  (∀ (x y : D), inner (L (U x)) (L (U y)) = inner (L x) (L y)) →
+    (∀ (x : D), C.P (U x) = (BridgeSpectrum.permuteObs σ) (C.P x)) →
+      ∀ (a : BridgeSpectrum.Coeff n),
+        (C.matrix F hs) ((BridgeSpectrum.permuteObs σ) a) = (BridgeSpectrum.permuteObs σ) ((C.matrix F hs) a)
+@BridgeSpectrum.Observation.diagonal : ∀ {n : ℕ} {D : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup D]
+  [inst_1 : InnerProductSpace ℝ D] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] {L : D →L[ℝ] H}
+  {b s : ℝ} (C : BridgeSpectrum.Observation L (BridgeSpectrum.Coeff n) b) (F : BridgeSpectrum.Modes L s n)
+  (hs : s ≤ 1 / (4 * b)),
+  2 ≤ n →
+    BridgeSpectrum.DoubleAction L C.P →
+      ∃ d o, ∀ (w : BridgeSpectrum.Coeff n) (i : Fin n), (C.matrix F hs) w i = (d - o) * w i + o * ∑ j, w j
+@BridgeSpectrum.IsolatedCluster : {D : Type u_1} →
+  {H : Type u_2} →
+    [inst : NormedAddCommGroup D] →
+      [inst_1 : InnerProductSpace ℝ D] →
+        [inst_2 : NormedAddCommGroup H] → [inst_3 : InnerProductSpace ℝ H] → (D →L[ℝ] H) → ℕ → ℝ → Prop
+@BridgeSpectrum.Observation.count : ∀ {n : ℕ} {D : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup D]
+  [inst_1 : InnerProductSpace ℝ D] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] {L : D →L[ℝ] H}
+  {b r s : ℝ},
+  BridgeSpectrum.Observation L (BridgeSpectrum.Coeff n) b →
+    BridgeSpectrum.Modes L s n →
+      s ≤ 1 / (4 * b) →
+        ∀ (k : Fin n),
+          BridgeSpectrum.lowValue L ↑k = 0 →
+            0 < r →
+              r ≤ 1 / (4 * b) →
+                (∀ (j : Fin n), j ≠ k → BridgeSpectrum.lowValue L ↑j = r) →
+                  Module.finrank ℝ ↥(MaxwellNetwork.Roots.weakSpace L r) = n - 1
+@BridgeSpectrum.Observation.zero : ∀ {D : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup D]
+  [inst_1 : InnerProductSpace ℝ D] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] {L : D →L[ℝ] H}
+  (z : D), ‖L z‖ = 1 → BridgeSpectrum.energy L z = 0 → BridgeSpectrum.lowValue L 0 = 0
+@BridgeSpectrum.Observation.drift : ∀ {D : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup D]
+  [inst_1 : InnerProductSpace ℝ D] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] {L : D →L[ℝ] H}
+  (x z : D), BridgeSpectrum.WeakMode L 0 z → ∀ (a : ℝ), BridgeSpectrum.energy L (x - a • z) = BridgeSpectrum.energy L x
+@BridgeSpectrum.Observation.spread : ∀ {n : ℕ} {D : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup D]
+  [inst_1 : InnerProductSpace ℝ D] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] {L : D →L[ℝ] H}
+  {b s : ℝ} (C : BridgeSpectrum.Observation L (BridgeSpectrum.Coeff n) b) (F : BridgeSpectrum.Modes L s n)
+  (k i : Fin n),
+  i ≠ k →
+    BridgeSpectrum.lowValue L ↑k = 0 →
+      ∀ {t : ℝ},
+        (∀ (j : Fin n), (C.P (F.v i) j - C.P (F.v i) k) ^ 2 ≤ t) →
+          (∀ (j : Fin n), C.P (F.v k) j = C.P (F.v k) k) → 1 ≤ b * (t + BridgeSpectrum.lowValue L ↑i)
+@BridgeSpectrum.Observation.reduction : ∀ {n : ℕ} {D : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup D]
+  [inst_1 : InnerProductSpace ℝ D] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] {L : D →L[ℝ] H}
+  {b s : ℝ} (C : BridgeSpectrum.Observation L (BridgeSpectrum.Coeff n) b) {d : ℝ} [inst_4 : CompleteSpace D],
+  2 ≤ n →
+    (∀ (x : D), 0 ≤ BridgeSpectrum.energy L x) →
+      ∀ (z : D),
+        ‖L z‖ = 1 →
+          BridgeSpectrum.energy L z = 0 →
+            BridgeSpectrum.DoubleAction L C.P →
+              (∀ (x : D) (i j : Fin n), (C.P x i - C.P x j) ^ 2 ≤ d * BridgeSpectrum.energy L x) →
+                s ∈ BridgeSpectrum.bounds (↑L) (BridgeSpectrum.energy L) n →
+                  s < 1 / (4 * b) →
+                    BridgeSpectrum.IsolatedCluster L n (1 / (4 * b)) ∧
+                      1 ≤ b * (d + 1) * BridgeSpectrum.lowValue L 1 ∧ BridgeSpectrum.lowValue L 1 ≤ s
+MaxwellNetwork.Roots.Angular.speedIntegral : ℕ → ENNReal
+MaxwellNetwork.Roots.Angular.finite_speed : ∀ (n : ℕ), MaxwellNetwork.Roots.Angular.speedIntegral n < ⊤
+MaxwellNetwork.Roots.Angular.twin : (n : ℕ) →
+  MeasureTheory.Measure (MaxwellNetwork.Roots.Coord n × MaxwellNetwork.Roots.Coord n)
+@MaxwellNetwork.Roots.Angular.twin_pres : ∀ {n : ℕ} {u : ℝ},
+  0 ≤ Real.cos u →
+    ∀ {G : MaxwellNetwork.Roots.WindPair n → ENNReal},
+      Measurable G →
+        ∫⁻ (p : MaxwellNetwork.Roots.Coord n × MaxwellNetwork.Roots.Coord n),
+            G (MaxwellNetwork.Roots.windTurn u p) ∂MaxwellNetwork.Roots.Angular.twin n =
+          ∫⁻ (p : MaxwellNetwork.Roots.Coord n × MaxwellNetwork.Roots.Coord n), G p ∂MaxwellNetwork.Roots.Angular.twin n
+@MaxwellNetwork.Roots.Angular.twin_split : ∀ {n : ℕ} {u : ℝ},
+  0 ≤ Real.cos u →
+    ∀ {G : MaxwellNetwork.Roots.Coord n → ENNReal},
+      Measurable G →
+        ∫⁻ (p : MaxwellNetwork.Roots.Coord n × MaxwellNetwork.Roots.Coord n),
+            MaxwellNetwork.Roots.windSpeed (MaxwellNetwork.Roots.windTurn u p).2 *
+              G (MaxwellNetwork.Roots.windTurn u p).1 ∂MaxwellNetwork.Roots.Angular.twin n =
+          MaxwellNetwork.Roots.Angular.speedIntegral n *
+            ∫⁻ (x : MaxwellNetwork.Roots.Coord n), G x ∂MaxwellNetwork.Roots.vectorLaw n
+@MaxwellNetwork.Roots.Angular.segment : {d : ℕ} →
+  MaxwellNetwork.Roots.Coord d → MaxwellNetwork.Roots.Coord d → ℝ → MaxwellNetwork.Roots.Coord d
+@MaxwellNetwork.Roots.Angular.closest : ∀ {d : ℕ} (y a b : MaxwellNetwork.Roots.Coord d) {s : ℝ},
+  s ∈ Set.Icc 0 1 →
+    MaxwellNetwork.Roots.lengthSq (y - a) ≤
+        MaxwellNetwork.Roots.lengthSq (y - MaxwellNetwork.Roots.Angular.segment a b s) +
+          MaxwellNetwork.Roots.lengthSq (b - a) / 4 ∨
+      MaxwellNetwork.Roots.lengthSq (y - b) ≤
+        MaxwellNetwork.Roots.lengthSq (y - MaxwellNetwork.Roots.Angular.segment a b s) +
+          MaxwellNetwork.Roots.lengthSq (b - a) / 4
+@MaxwellNetwork.Roots.Angular.translated : ∀ {d : ℕ} {g : MaxwellNetwork.Roots.Coord d → ENNReal},
+  Measurable g →
+    ∀ (c : MaxwellNetwork.Roots.Coord d),
+      ∫⁻ (x : MaxwellNetwork.Roots.Coord d), g (x + c) ∂MaxwellNetwork.Roots.vectorLaw d =
+        ∫⁻ (y : MaxwellNetwork.Roots.Coord d), MaxwellNetwork.Roots.stdWeight (y - c) * g y
+@MaxwellNetwork.Roots.Angular.translate_bound : ∀ {d : ℕ} (a b : MaxwellNetwork.Roots.Coord d) {s : ℝ},
+  s ∈ Set.Icc 0 1 →
+    ∀ {g : MaxwellNetwork.Roots.Coord d → ENNReal},
+      Measurable g →
+        ∫⁻ (x : MaxwellNetwork.Roots.Coord d),
+            g (x + MaxwellNetwork.Roots.Angular.segment a b s) ∂MaxwellNetwork.Roots.vectorLaw d ≤
+          ENNReal.ofReal (Real.exp (MaxwellNetwork.Roots.lengthSq (b - a) / 8)) *
+            (∫⁻ (x : MaxwellNetwork.Roots.Coord d), g (x + a) ∂MaxwellNetwork.Roots.vectorLaw d +
+              ∫⁻ (x : MaxwellNetwork.Roots.Coord d), g (x + b) ∂MaxwellNetwork.Roots.vectorLaw d)
+@MaxwellNetwork.Roots.Angular.path : {d : ℕ} →
+  MaxwellNetwork.Roots.Coord d →
+    MaxwellNetwork.Roots.Coord d → MaxwellNetwork.Roots.WindPair d → ℝ → MaxwellNetwork.Roots.Coord d
+@MaxwellNetwork.Roots.Angular.vel : {d : ℕ} →
+  MaxwellNetwork.Roots.Coord d →
+    MaxwellNetwork.Roots.Coord d → MaxwellNetwork.Roots.Coord d → MaxwellNetwork.Roots.Coord d
+@MaxwellNetwork.Roots.Angular.path_deriv : ∀ {d : ℕ} (a b : MaxwellNetwork.Roots.Coord d)
+  (p : MaxwellNetwork.Roots.WindPair d) (s : ℝ),
+  HasDerivAt (MaxwellNetwork.Roots.Angular.path a b p)
+    (MaxwellNetwork.Roots.Angular.vel a b (MaxwellNetwork.Roots.windTurn (MaxwellNetwork.Roots.spin s) p).2) s
+@MaxwellNetwork.Roots.Angular.velocity : ∀ {d : ℕ} (a b x : MaxwellNetwork.Roots.Coord d) {T R : ℝ},
+  0 < T →
+    T ≤ 1 →
+      0 ≤ R →
+        MaxwellNetwork.Roots.lengthSq (b - a) / 8 ≤ R / T →
+          ENNReal.ofReal (T / 4 * MaxwellNetwork.Roots.lengthSq (MaxwellNetwork.Roots.Angular.vel a b x)) ≤
+            ENNReal.ofReal (1 + 2 * R) * MaxwellNetwork.Roots.windSpeed x
+@MaxwellNetwork.Roots.Angular.run : {d : ℕ} →
+  MaxwellNetwork.Roots.Coord d →
+    MaxwellNetwork.Roots.Coord d →
+      (MaxwellNetwork.Roots.Coord d → ENNReal) → MaxwellNetwork.Roots.WindPair d → ℝ → ENNReal
+@MaxwellNetwork.Roots.Angular.jump : ∀ {d : ℕ} {T R : ℝ} {f : MaxwellNetwork.Roots.Coord d → ℝ}
+  {g : MaxwellNetwork.Roots.Coord d → ENNReal} {a b : MaxwellNetwork.Roots.Coord d},
+  0 < T →
+    T ≤ 1 →
+      0 ≤ R →
+        MaxwellNetwork.Roots.lengthSq (b - a) / 8 ≤ R / T →
+          ContDiff ℝ 1 f →
+            (∀ (z v : MaxwellNetwork.Roots.Coord d),
+                ENNReal.ofReal ((fderiv ℝ f z) v ^ 2) ≤
+                  ENNReal.ofReal (T / 4 * MaxwellNetwork.Roots.lengthSq v) * g z) →
+              ∀ (p : MaxwellNetwork.Roots.WindPair d),
+                ENNReal.ofReal ((f (p.1 + a) - f (p.2 + b)) ^ 2) ≤
+                  3 *
+                    (ENNReal.ofReal (1 + 2 * R) * ∫⁻ (s : ℝ) in Set.Icc 0 1, MaxwellNetwork.Roots.Angular.run a b g p s)
+@MaxwellNetwork.Roots.Angular.crossing : ∀ {d : ℕ} {T R : ℝ} {f : MaxwellNetwork.Roots.Coord d → ℝ}
+  {g : MaxwellNetwork.Roots.Coord d → ENNReal} {a b : MaxwellNetwork.Roots.Coord d},
+  0 < T →
+    T ≤ 1 →
+      0 ≤ R →
+        MaxwellNetwork.Roots.lengthSq (b - a) / 8 ≤ R / T →
+          ContDiff ℝ 1 f →
+            Measurable g →
+              (∀ (z v : MaxwellNetwork.Roots.Coord d),
+                  ENNReal.ofReal ((fderiv ℝ f z) v ^ 2) ≤
+                    ENNReal.ofReal (T / 4 * MaxwellNetwork.Roots.lengthSq v) * g z) →
+                ∫⁻ (p : MaxwellNetwork.Roots.Coord d × MaxwellNetwork.Roots.Coord d),
+                    ENNReal.ofReal ((f (p.1 + a) - f (p.2 + b)) ^ 2) ∂MaxwellNetwork.Roots.Angular.twin d ≤
+                  3 *
+                    (ENNReal.ofReal (1 + 2 * R) *
+                      (MaxwellNetwork.Roots.Angular.speedIntegral d *
+                        (ENNReal.ofReal (Real.exp (MaxwellNetwork.Roots.lengthSq (b - a) / 8)) *
+                          (∫⁻ (x : MaxwellNetwork.Roots.Coord d), g (x + a) ∂MaxwellNetwork.Roots.vectorLaw d +
+                            ∫⁻ (x : MaxwellNetwork.Roots.Coord d), g (x + b) ∂MaxwellNetwork.Roots.vectorLaw d))))
+MaxwellNetwork.Roots.Angular.Cover : (Q : Type u_1) →
+  [inst : MetricSpace Q] → (d : ℕ) → ℕ → [inst : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] → ℝ → Type u_1
+@MaxwellNetwork.Roots.Angular.Cover.tests : {n d : ℕ} →
+  {Q : Type u_1} →
+    [inst : MetricSpace Q] →
+      [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] →
+        {ℓ : ℝ} → MaxwellNetwork.Roots.Angular.Cover Q d n ℓ → Submodule ℝ (MaxwellNetwork.Roots.Coord d → ℝ)
+@MaxwellNetwork.Roots.Angular.Cover.fee : {n d : ℕ} →
+  {Q : Type u_1} →
+    [inst : MetricSpace Q] →
+      [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] →
+        {ℓ : ℝ} → (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ) → ↥A.tests → MaxwellNetwork.Roots.Coord d → ℝ
+@MaxwellNetwork.Roots.Angular.Cover.fee_nonneg : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ : ℝ} (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ)
+  (f : ↥A.tests) (x : MaxwellNetwork.Roots.Coord d), 0 ≤ A.fee f x
+@MaxwellNetwork.Roots.Angular.Cover.fee_cont : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ : ℝ} (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ)
+  (f : ↥A.tests), Continuous (A.fee f)
+@MaxwellNetwork.Roots.Angular.Cover.fee_deck : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ : ℝ} (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ)
+  (f : ↥A.tests) (x y : MaxwellNetwork.Roots.Coord d), A.proj x = A.proj y → A.fee f x = A.fee f y
+@MaxwellNetwork.Roots.Angular.Cover.bounded : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ : ℝ} (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ)
+  {g : MaxwellNetwork.Roots.Coord d → ℝ},
+  Continuous g →
+    (∀ (x y : MaxwellNetwork.Roots.Coord d), A.proj x = A.proj y → g x = g y) →
+      ∃ C, ∀ (x : MaxwellNetwork.Roots.Coord d), ‖g x‖ ≤ C
+@MaxwellNetwork.Roots.Angular.Cover.sample : {n d : ℕ} →
+  {Q : Type u_1} →
+    [inst : MetricSpace Q] →
+      [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] →
+        {ℓ : ℝ} →
+          MaxwellNetwork.Roots.Angular.Cover Q d n ℓ →
+            ℝ → Fin n → MaxwellNetwork.Roots.Coord d → MaxwellNetwork.Roots.Coord d
+@MaxwellNetwork.Roots.Angular.Cover.sample_cont : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ T : ℝ} (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ)
+  (i : Fin n), Continuous (A.sample T i)
+@MaxwellNetwork.Roots.Angular.Cover.mem : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ T : ℝ} (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ)
+  (f : ↥A.tests) (i : Fin n), MeasureTheory.MemLp (fun x => ↑f (A.sample T i x)) 2 (MaxwellNetwork.Roots.vectorLaw d)
+@MaxwellNetwork.Roots.Angular.Cover.grad_mem : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ T : ℝ} (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ)
+  (f : ↥A.tests) (i : Fin n),
+  MeasureTheory.Integrable (fun x => A.fee f (A.sample T i x)) (MaxwellNetwork.Roots.vectorLaw d)
+@MaxwellNetwork.Roots.Angular.Cover.means : {n d : ℕ} →
+  {Q : Type u_1} →
+    [inst : MetricSpace Q] →
+      [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] →
+        {ℓ : ℝ} → (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ) → ℝ → ↥A.tests →ₗ[ℝ] BridgeSpectrum.Coeff n
+@MaxwellNetwork.Roots.Angular.Cover.square : {n d : ℕ} →
+  {Q : Type u_1} →
+    [inst : MetricSpace Q] →
+      [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] →
+        {ℓ : ℝ} → (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ) → ℝ → ↥A.tests → Fin n → ℝ
+@MaxwellNetwork.Roots.Angular.Cover.grad : {n d : ℕ} →
+  {Q : Type u_1} →
+    [inst : MetricSpace Q] →
+      [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] →
+        {ℓ : ℝ} → (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ) → ℝ → ↥A.tests → Fin n → ℝ
+@MaxwellNetwork.Roots.Angular.Cover.mass : {n d : ℕ} →
+  {Q : Type u_1} →
+    [inst : MetricSpace Q] →
+      [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] →
+        {ℓ : ℝ} → (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ) → ℝ → ↥A.tests → ℝ
+@MaxwellNetwork.Roots.Angular.Cover.cost : {n d : ℕ} →
+  {Q : Type u_1} →
+    [inst : MetricSpace Q] →
+      [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] →
+        {ℓ : ℝ} → (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ) → ℝ → ↥A.tests → ℝ
+@MaxwellNetwork.Roots.Angular.Cover.sq0 : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ T : ℝ} (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ)
+  (f : ↥A.tests) (i : Fin n), 0 ≤ A.square T f i
+@MaxwellNetwork.Roots.Angular.Cover.grad0 : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ T : ℝ} (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ)
+  (f : ↥A.tests) (i : Fin n), 0 ≤ A.grad T f i
+@MaxwellNetwork.Roots.Angular.Cover.jensen : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ T : ℝ} (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ)
+  (f : ↥A.tests) (i : Fin n), (A.means T) f i ^ 2 ≤ A.square T f i
+@MaxwellNetwork.Roots.Angular.Cover.scaled : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ : ℝ} (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ)
+  (f : ↥A.tests) (u : ℝ) (x v : MaxwellNetwork.Roots.Coord d),
+  (fderiv ℝ (fun z => ↑f (u • z)) x) v ^ 2 ≤ u ^ 2 * MaxwellNetwork.Roots.lengthSq v * A.fee f (u • x)
+@MaxwellNetwork.Roots.Angular.Cover.two_copy : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ T : ℝ} (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ)
+  (f : ↥A.tests) (i j : Fin n),
+  ∫⁻ (p : MaxwellNetwork.Roots.Coord d × MaxwellNetwork.Roots.Coord d),
+      ENNReal.ofReal ((↑f (A.sample T i p.1) - ↑f (A.sample T j p.2)) ^ 2) ∂MaxwellNetwork.Roots.Angular.twin d =
+    ENNReal.ofReal (A.square T f i - 2 * (A.means T) f i * (A.means T) f j + A.square T f j)
+MaxwellNetwork.Roots.Angular.Cover.factor : ℕ → ℝ → ℝ
+@MaxwellNetwork.Roots.Angular.Cover.factor0 : ∀ {d : ℕ} {ℓ : ℝ}, 0 ≤ MaxwellNetwork.Roots.Angular.Cover.factor d ℓ
+@MaxwellNetwork.Roots.Angular.Cover.pair : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ T : ℝ} (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ),
+  0 < T →
+    T ≤ 1 →
+      ∀ (f : ↥A.tests) (i j : Fin n) (y : MaxwellNetwork.Roots.Coord d),
+        A.proj y = A.proj (A.h j) →
+          MaxwellNetwork.Roots.lengthSq (y - A.h i) ≤ ℓ ^ 2 →
+            A.square T f i - 2 * (A.means T) f i * (A.means T) f j + A.square T f j ≤
+              MaxwellNetwork.Roots.Angular.Cover.factor d ℓ *
+                (Real.exp (MaxwellNetwork.Roots.lengthSq (y - A.h i) / 2 / T) * (A.grad T f i + A.grad T f j))
+@MaxwellNetwork.Roots.Angular.Cover.mass_le : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ T : ℝ} (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ),
+  0 < T →
+    T ≤ 1 →
+      ∀ (f : ↥A.tests),
+        A.mass T f ≤ ↑n * ‖(A.means T) f‖ ^ 2 + MaxwellNetwork.Roots.Angular.Cover.factor d ℓ * A.cost T f
+@MaxwellNetwork.Roots.Angular.Cover.difference : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ T : ℝ} (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ),
+  0 < T →
+    T ≤ 1 →
+      ∀ (f : ↥A.tests) (i j : Fin n),
+        ((A.means T) f i - (A.means T) f j) ^ 2 ≤
+          2 * MaxwellNetwork.Roots.Angular.Cover.factor d ℓ * Real.exp (ℓ ^ 2 / 2 / T) * A.cost T f
+@MaxwellNetwork.Roots.Angular.Cover.blend : {n d : ℕ} →
+  {Q : Type u_1} →
+    [inst : MetricSpace Q] →
+      [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] →
+        {ℓ : ℝ} →
+          (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ) → (Fin n → ↥A.tests) → BridgeSpectrum.Coeff n →ₗ[ℝ] ↥A.tests
+@MaxwellNetwork.Roots.Angular.Cover.blend_val : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ : ℝ} (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ)
+  (f : Fin n → ↥A.tests) (a : BridgeSpectrum.Coeff n) (x : MaxwellNetwork.Roots.Coord d),
+  ↑((A.blend f) a) x = ∑ i, a i * ↑(f i) x
+@MaxwellNetwork.Roots.Angular.Cover.blend_fee : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ : ℝ} (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ)
+  (f : Fin n → ↥A.tests) (a : BridgeSpectrum.Coeff n) (x : MaxwellNetwork.Roots.Coord d),
+  A.fee ((A.blend f) a) x ≤ MaxwellNetwork.Roots.lengthSq a * ∑ i, A.fee (f i) x
+@MaxwellNetwork.Roots.Angular.Cover.plateau : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ : ℝ} (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ)
+  [inst_2 : CompactSpace Q] [inst_3 : IsManifold (modelWithCornersSelf ℝ (MaxwellNetwork.Roots.Coord d)) (↑⊤) Q]
+  {r : ℝ},
+  r < ℓ / 2 →
+    ∀ (i : Fin n),
+      ∃ f,
+        ∀ (j : Fin n) (x : MaxwellNetwork.Roots.Coord d),
+          dist (A.proj x) (A.proj (A.h j)) < r → ↑f x = if i = j then 1 else 0
+@MaxwellNetwork.Roots.Angular.Cover.cutoffs : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ : ℝ} (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ)
+  [inst_2 : CompactSpace Q] [inst_3 : IsManifold (modelWithCornersSelf ℝ (MaxwellNetwork.Roots.Coord d)) (↑⊤) Q]
+  {r : ℝ},
+  r < ℓ / 2 →
+    ∃ B U,
+      0 < B ∧
+        (∀ (a : BridgeSpectrum.Coeff n) (x : MaxwellNetwork.Roots.Coord d),
+            A.fee (U a) x ≤ MaxwellNetwork.Roots.lengthSq a * B) ∧
+          ∀ (a : BridgeSpectrum.Coeff n) (i : Fin n) (x : MaxwellNetwork.Roots.Coord d),
+            dist (A.proj x) (A.proj (A.h i)) < r → ↑(U a) x = a i ∧ A.fee (U a) x = 0
+@MaxwellNetwork.Roots.Angular.Cover.normal_moment : ∀ {d : ℕ} {k : ℝ},
+  k < 1 / 2 →
+    MeasureTheory.Integrable (fun x => Real.exp (k * MaxwellNetwork.Roots.lengthSq x))
+      (MaxwellNetwork.Roots.vectorLaw d)
+@MaxwellNetwork.Roots.Angular.Cover.radius : ∀ {ℓ u : ℝ},
+  0 < ℓ → 0 < u → u < ℓ ^ 2 / 2 → ∃ r k, 0 < r ∧ r < ℓ / 2 ∧ 0 < k ∧ k < 1 / 2 ∧ u = 4 * k * r ^ 2
+@MaxwellNetwork.Roots.Angular.Cover.sample_tail : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ T : ℝ} (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ)
+  {r k u : ℝ},
+  0 < T →
+    0 < r →
+      0 < k →
+        u = 4 * k * r ^ 2 →
+          ∀ (i : Fin n) (x : MaxwellNetwork.Roots.Coord d),
+            ¬dist (A.proj (A.sample T i x)) (A.proj (A.h i)) < r →
+              1 ≤ Real.exp (-u / T) * Real.exp (k * MaxwellNetwork.Roots.lengthSq x)
+@MaxwellNetwork.Roots.Angular.Cover.trial : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ : ℝ} (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ)
+  [inst_2 : CompactSpace Q] [inst_3 : IsManifold (modelWithCornersSelf ℝ (MaxwellNetwork.Roots.Coord d)) (↑⊤) Q]
+  {u : ℝ},
+  0 < ℓ →
+    0 < u →
+      u < ℓ ^ 2 / 2 →
+        ∃ C U,
+          0 < C ∧
+            ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+              ∀ (a : BridgeSpectrum.Coeff n),
+                MaxwellNetwork.Roots.lengthSq a ≤ 2 * A.mass t (U a) ∧
+                  A.cost t (U a) ≤ C * Real.exp (-u / t) * MaxwellNetwork.Roots.lengthSq a
+@MaxwellNetwork.Roots.Angular.Averaging : {n d : ℕ} →
+  {Q : Type u_1} →
+    [inst : MetricSpace Q] →
+      [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] →
+        {ℓ : ℝ} →
+          {D : Type u_2} →
+            {H : Type u_3} →
+              [inst_2 : NormedAddCommGroup D] →
+                [inst_3 : InnerProductSpace ℝ D] →
+                  [inst_4 : NormedAddCommGroup H] →
+                    [inst_5 : InnerProductSpace ℝ H] →
+                      MaxwellNetwork.Roots.Angular.Cover Q d n ℓ → (D →L[ℝ] H) → ℝ → ℝ → Type u_2
+@MaxwellNetwork.Roots.Angular.Averaging.split_norm : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] (x y : H),
+  ‖x‖ ^ 2 ≤ 2 * ‖x - y‖ ^ 2 + 2 * ‖y‖ ^ 2
+@MaxwellNetwork.Roots.Angular.Averaging.controls : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ T : ℝ} {D : Type u_2} {H : Type u_3}
+  [inst_2 : NormedAddCommGroup D] [inst_3 : InnerProductSpace ℝ D] [inst_4 : NormedAddCommGroup H]
+  [inst_5 : InnerProductSpace ℝ H] {L : D →L[ℝ] H} {K : ℝ} {A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ}
+  (V : MaxwellNetwork.Roots.Angular.Averaging A L T K) (x : ↥V.core),
+  ‖L ↑x - L (V.lift (V.avg x))‖ ^ 2 ≤ K * BridgeSpectrum.energy L ↑x ∧
+    A.cost T (V.avg x) ≤ K * BridgeSpectrum.energy L ↑x
+@MaxwellNetwork.Roots.Angular.Averaging.extend : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ T : ℝ} {D : Type u_2} {H : Type u_3}
+  [inst_2 : NormedAddCommGroup D] [inst_3 : InnerProductSpace ℝ D] [inst_4 : NormedAddCommGroup H]
+  [inst_5 : InnerProductSpace ℝ H] {L : D →L[ℝ] H} {K : ℝ} {A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ}
+  (V : MaxwellNetwork.Roots.Angular.Averaging A L T K), 1 ≤ K → ∃ P, ∀ (x : ↥V.core), P ↑x = (A.means T) (V.avg x)
+@MaxwellNetwork.Roots.Angular.Averaging.equivariant : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ T : ℝ} {D : Type u_2} {H : Type u_3}
+  [inst_2 : NormedAddCommGroup D] [inst_3 : InnerProductSpace ℝ D] [inst_4 : NormedAddCommGroup H]
+  [inst_5 : InnerProductSpace ℝ H] {L : D →L[ℝ] H} {K : ℝ} {A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ}
+  (V : MaxwellNetwork.Roots.Angular.Averaging A L T K) (P : D →L[ℝ] BridgeSpectrum.Coeff n),
+  (∀ (x : ↥V.core), P ↑x = (A.means T) (V.avg x)) → BridgeSpectrum.DoubleAction L P
+MaxwellNetwork.Roots.Angular.Averaging.loss : ℕ → ℕ → ℝ → ℝ
+@MaxwellNetwork.Roots.Angular.Averaging.loss_one : ∀ {n d : ℕ} {ℓ : ℝ},
+  1 ≤ MaxwellNetwork.Roots.Angular.Averaging.loss n d ℓ
+@MaxwellNetwork.Roots.Angular.Averaging.core_fast : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ T : ℝ} {D : Type u_2} {H : Type u_3}
+  [inst_2 : NormedAddCommGroup D] [inst_3 : InnerProductSpace ℝ D] [inst_4 : NormedAddCommGroup H]
+  [inst_5 : InnerProductSpace ℝ H] {L : D →L[ℝ] H} {K : ℝ} {A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ}
+  (V : MaxwellNetwork.Roots.Angular.Averaging A L T K),
+  0 < T →
+    T ≤ 1 →
+      1 ≤ K →
+        ∀ (x : ↥V.core),
+          ‖L ↑x‖ ^ 2 ≤
+            MaxwellNetwork.Roots.Angular.Averaging.loss n d ℓ * K ^ 2 *
+              (‖(A.means T) (V.avg x)‖ ^ 2 + BridgeSpectrum.energy L ↑x)
+@MaxwellNetwork.Roots.Angular.Averaging.observe : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ T : ℝ} {D : Type u_2} {H : Type u_3}
+  [inst_2 : NormedAddCommGroup D] [inst_3 : InnerProductSpace ℝ D] [inst_4 : NormedAddCommGroup H]
+  [inst_5 : InnerProductSpace ℝ H] {L : D →L[ℝ] H} {K : ℝ} {A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ},
+  MaxwellNetwork.Roots.Angular.Averaging A L T K →
+    0 < T →
+      T ≤ 1 →
+        1 ≤ K →
+          ∃ C,
+            BridgeSpectrum.DoubleAction L C.P ∧
+              ∀ (x : D) (i j : Fin n),
+                (C.P x i - C.P x j) ^ 2 ≤
+                  2 * MaxwellNetwork.Roots.Angular.Cover.factor d ℓ * K * Real.exp (ℓ ^ 2 / 2 / T) *
+                    BridgeSpectrum.energy L x
+@MaxwellNetwork.Roots.Angular.Averaging.recover_trial : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ T : ℝ} {D : Type u_2} {H : Type u_3}
+  [inst_2 : NormedAddCommGroup D] [inst_3 : InnerProductSpace ℝ D] [inst_4 : NormedAddCommGroup H]
+  [inst_5 : InnerProductSpace ℝ H] {L : D →L[ℝ] H} {K : ℝ} {A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ},
+  MaxwellNetwork.Roots.Angular.Averaging A L T K →
+    ∀ {u B : ℝ},
+      0 < B →
+        1 ≤ K →
+          ∀ (U : BridgeSpectrum.Coeff n →ₗ[ℝ] ↥A.tests),
+            (∀ (a : MaxwellNetwork.Roots.Coord n),
+                MaxwellNetwork.Roots.lengthSq a ≤ 2 * A.mass T (U a) ∧
+                  A.cost T (U a) ≤ B * Real.exp (-u / T) * MaxwellNetwork.Roots.lengthSq a) →
+              2 * B * K ^ 2 * Real.exp (-u / T) ∈ BridgeSpectrum.bounds (↑L) (BridgeSpectrum.energy L) n
+@MaxwellNetwork.Roots.Angular.Averaging.fixed : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ T : ℝ} {D : Type u_2} {H : Type u_3}
+  [inst_2 : NormedAddCommGroup D] [inst_3 : InnerProductSpace ℝ D] [inst_4 : NormedAddCommGroup H]
+  [inst_5 : InnerProductSpace ℝ H] {L : D →L[ℝ] H} {K : ℝ} {A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ},
+  MaxwellNetwork.Roots.Angular.Averaging A L T K →
+    ∀ [inst : CompleteSpace D],
+      2 ≤ n →
+        0 < T →
+          T ≤ 1 →
+            1 ≤ K →
+              ∀ {s : ℝ},
+                s ∈ BridgeSpectrum.bounds (↑L) (BridgeSpectrum.energy L) n →
+                  s < 1 / (4 * (MaxwellNetwork.Roots.Angular.Averaging.loss n d ℓ * K ^ 2)) →
+                    BridgeSpectrum.IsolatedCluster L n
+                        (1 / (4 * (MaxwellNetwork.Roots.Angular.Averaging.loss n d ℓ * K ^ 2))) ∧
+                      1 ≤
+                          MaxwellNetwork.Roots.Angular.Averaging.loss n d ℓ ^ 2 * K ^ 3 * Real.exp (ℓ ^ 2 / 2 / T) *
+                            BridgeSpectrum.lowValue L 1 ∧
+                        BridgeSpectrum.lowValue L 1 ≤ s
+MaxwellNetwork.Roots.Angular.SubexpLoss : (ℝ → ℝ) → Prop
+@MaxwellNetwork.Roots.Angular.SubexpLoss.scaled : ∀ {k : ℝ → ℝ},
+  MaxwellNetwork.Roots.Angular.SubexpLoss k →
+    ∀ {a : ℝ},
+      0 < a →
+        ∀ (p : ℕ) (b : ℝ),
+          Filter.Tendsto (fun t => t * Real.log (a * k t ^ p * Real.exp (b / t))) (nhdsWithin 0 (Set.Ioi 0)) (nhds b)
+MaxwellNetwork.Roots.Angular.threshold : ℕ → ℕ → ℝ → (ℝ → ℝ) → ℝ → ℝ
+@MaxwellNetwork.Roots.Angular.subexp_threshold : ∀ {n d : ℕ} {ℓ : ℝ} {k : ℝ → ℝ},
+  MaxwellNetwork.Roots.Angular.SubexpLoss k →
+    MaxwellNetwork.Roots.Angular.SubexpLoss (MaxwellNetwork.Roots.Angular.threshold n d ℓ k)
+@MaxwellNetwork.Roots.Angular.bounds_eventually : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ : ℝ} {k : ℝ → ℝ}
+  (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ) [inst_2 : CompactSpace Q]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ (MaxwellNetwork.Roots.Coord d)) (↑⊤) Q] {D : ℝ → Type u_2}
+  {H : ℝ → Type u_3} [inst_4 : (t : ℝ) → NormedAddCommGroup (D t)] [inst_5 : (t : ℝ) → InnerProductSpace ℝ (D t)]
+  [inst_6 : ∀ (t : ℝ), CompleteSpace (D t)] [inst_7 : (t : ℝ) → NormedAddCommGroup (H t)]
+  [inst_8 : (t : ℝ) → InnerProductSpace ℝ (H t)] (L : (t : ℝ) → D t →L[ℝ] H t),
+  2 ≤ n →
+    0 < ℓ →
+      MaxwellNetwork.Roots.Angular.SubexpLoss k →
+        (∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0), Nonempty (MaxwellNetwork.Roots.Angular.Averaging A (L t) t (k t))) →
+          ∀ {u : ℝ},
+            0 < u →
+              u < ℓ ^ 2 / 2 →
+                ∃ B,
+                  0 < B ∧
+                    ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+                      BridgeSpectrum.IsolatedCluster (L t) n (1 / MaxwellNetwork.Roots.Angular.threshold n d ℓ k t) ∧
+                        1 ≤
+                            MaxwellNetwork.Roots.Angular.Averaging.loss n d ℓ ^ 2 * k t ^ 3 * Real.exp (ℓ ^ 2 / 2 / t) *
+                              BridgeSpectrum.lowValue (L t) 1 ∧
+                          BridgeSpectrum.lowValue (L t) 1 ≤ B * k t ^ 2 * Real.exp (-u / t)
+@MaxwellNetwork.Roots.Angular.spectral_reduction : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ : ℝ} {k : ℝ → ℝ}
+  (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ) [inst_2 : CompactSpace Q]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ (MaxwellNetwork.Roots.Coord d)) (↑⊤) Q] {D : ℝ → Type u_2}
+  {H : ℝ → Type u_3} [inst_4 : (t : ℝ) → NormedAddCommGroup (D t)] [inst_5 : (t : ℝ) → InnerProductSpace ℝ (D t)]
+  [inst_6 : ∀ (t : ℝ), CompleteSpace (D t)] [inst_7 : (t : ℝ) → NormedAddCommGroup (H t)]
+  [inst_8 : (t : ℝ) → InnerProductSpace ℝ (H t)] (L : (t : ℝ) → D t →L[ℝ] H t),
+  2 ≤ n →
+    0 < ℓ →
+      MaxwellNetwork.Roots.Angular.SubexpLoss k →
+        (∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0), Nonempty (MaxwellNetwork.Roots.Angular.Averaging A (L t) t (k t))) →
+          MaxwellNetwork.Roots.Angular.SubexpLoss (MaxwellNetwork.Roots.Angular.threshold n d ℓ k) ∧
+            (∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+                BridgeSpectrum.IsolatedCluster (L t) n (1 / MaxwellNetwork.Roots.Angular.threshold n d ℓ k t)) ∧
+              Filter.Tendsto (fun t => t * Real.log (BridgeSpectrum.lowValue (L t) 1)) (nhdsWithin 0 (Set.Ioi 0))
+                (nhds (-(ℓ ^ 2 / 2)))
+@MaxwellNetwork.Roots.Angular.Averaging.kernel : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ T : ℝ} {D : Type u_2} {H : Type u_3}
+  [inst_2 : NormedAddCommGroup D] [inst_3 : InnerProductSpace ℝ D] [inst_4 : NormedAddCommGroup H]
+  [inst_5 : InnerProductSpace ℝ H] {L : D →L[ℝ] H} {K : ℝ} {A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ}
+  (V : MaxwellNetwork.Roots.Angular.Averaging A L T K),
+  2 ≤ n → 0 < T → T ≤ 1 → 1 ≤ K → ∀ (x : D), BridgeSpectrum.energy L x = 0 ↔ ∃ a, x = a • V.one
+@MaxwellNetwork.Roots.Angular.Averaging.FullBand : {n d : ℕ} →
+  {Q : Type u_1} →
+    [inst : MetricSpace Q] →
+      [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] →
+        {ℓ T : ℝ} →
+          {D : Type u_2} →
+            {H : Type u_3} →
+              [inst_2 : NormedAddCommGroup D] →
+                [inst_3 : InnerProductSpace ℝ D] →
+                  [inst_4 : NormedAddCommGroup H] →
+                    [inst_5 : InnerProductSpace ℝ H] →
+                      {L : D →L[ℝ] H} →
+                        {K : ℝ} →
+                          {A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ} →
+                            MaxwellNetwork.Roots.Angular.Averaging A L T K → ℝ → Prop
+@MaxwellNetwork.Roots.Angular.Averaging.full : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ T : ℝ} {D : Type u_2} {H : Type u_3}
+  [inst_2 : NormedAddCommGroup D] [inst_3 : InnerProductSpace ℝ D] [inst_4 : NormedAddCommGroup H]
+  [inst_5 : InnerProductSpace ℝ H] {L : D →L[ℝ] H} {K : ℝ} {A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ}
+  (V : MaxwellNetwork.Roots.Angular.Averaging A L T K),
+  2 ≤ n → 0 < T → T ≤ 1 → 1 ≤ K → ∀ {q : ℝ}, BridgeSpectrum.IsolatedCluster L n q → V.FullBand q
+@MaxwellNetwork.Roots.Angular.angular_reduction : ∀ {n d : ℕ} {Q : Type u_1} [inst : MetricSpace Q]
+  [inst_1 : ChartedSpace (MaxwellNetwork.Roots.Coord d) Q] {ℓ : ℝ} {E : ℝ → Type u_2} {G : ℝ → Type u_3}
+  [inst_2 : (t : ℝ) → NormedAddCommGroup (E t)] [inst_3 : (t : ℝ) → InnerProductSpace ℝ (E t)]
+  [inst_4 : ∀ (t : ℝ), CompleteSpace (E t)] [inst_5 : (t : ℝ) → NormedAddCommGroup (G t)]
+  [inst_6 : (t : ℝ) → InnerProductSpace ℝ (G t)] [inst_7 : CompactSpace Q]
+  [inst_8 : IsManifold (modelWithCornersSelf ℝ (MaxwellNetwork.Roots.Coord d)) (↑⊤) Q]
+  (A : MaxwellNetwork.Roots.Angular.Cover Q d n ℓ) (L : (t : ℝ) → E t →L[ℝ] G t),
+  2 ≤ n →
+    0 < ℓ →
+      ∀ {k : ℝ → ℝ},
+        MaxwellNetwork.Roots.Angular.SubexpLoss k →
+          (∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0), Nonempty (MaxwellNetwork.Roots.Angular.Averaging A (L t) t (k t))) →
+            (∃ k',
+                MaxwellNetwork.Roots.Angular.SubexpLoss k' ∧
+                  ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+                    BridgeSpectrum.IsolatedCluster (L t) n (1 / k' t) ∧
+                      ∀ (V : MaxwellNetwork.Roots.Angular.Averaging A (L t) t (k t)), V.FullBand (1 / k' t)) ∧
+              Filter.Tendsto (fun t => t * Real.log (BridgeSpectrum.lowValue (L t) 1)) (nhdsWithin 0 (Set.Ioi 0))
+                (nhds (-(ℓ ^ 2 / 2)))
+@MaxwellNetwork.Roots.channel : {n : ℕ} → Fin n → MaxwellNetwork.Roots.State n → ℝ
+@MaxwellNetwork.Roots.score_range : ∀ {n : ℕ} (i : Fin n) (y : MaxwellNetwork.Roots.Torus n),
+  |MaxwellNetwork.Roots.torusScore i y| ≤ 1
+@MaxwellNetwork.Roots.channel_range : ∀ {n : ℕ} (i : Fin n) (x : MaxwellNetwork.Roots.State n),
+  0 ≤ MaxwellNetwork.Roots.channel i x ∧ MaxwellNetwork.Roots.channel i x ≤ 1
+@MaxwellNetwork.Roots.channel_mem : ∀ {n : ℕ} (hn : 3 ≤ n) {T : ℝ},
+  0 < T →
+    ∀ (i : Fin n), MeasureTheory.MemLp (MaxwellNetwork.Roots.channel i) 2 (MaxwellNetwork.Roots.maxwellMeasure hn T)
+@MaxwellNetwork.Roots.channelL2 : {n : ℕ} →
+  (hn : 3 ≤ n) → {T : ℝ} → 0 < T → Fin n → ↥(MaxwellNetwork.Roots.Physical hn T)
+@MaxwellNetwork.Roots.response : {n : ℕ} →
+  (hn : 3 ≤ n) → {T : ℝ} → 0 < T → BridgeSpectrum.Vertices n → ↥(MaxwellNetwork.Roots.Physical hn T)
+@MaxwellNetwork.Roots.channel_centre : ∀ {n : ℕ} (i j : Fin n),
+  (1 + MaxwellNetwork.Roots.phaseScore i (MaxwellNetwork.Roots.halfRay j)) / 2 = if i = j then 1 else 0
+@MaxwellNetwork.Roots.channel_near : ∀ {n : ℕ} (i j : Fin n) {ε : ℝ},
+  0 < ε →
+    ∀ᶠ (d : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+      ∀ x ∈ MaxwellNetwork.Roots.well d j, |MaxwellNetwork.Roots.channel i x - if i = j then 1 else 0| < ε
+@MaxwellNetwork.Roots.channel_l2_limit : ∀ {n : ℕ} (hn : 3 ≤ n) {r : ℝ} (i : Fin n),
+  0 < r →
+    r ≤ 1 / 4 →
+      Filter.Tendsto
+        (fun T =>
+          if ht : 0 < T then ‖MaxwellNetwork.Roots.channelL2 hn ht i - MaxwellNetwork.Roots.rawWell hn ht r i‖ else 0)
+        (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
+@MaxwellNetwork.Roots.normalizedSignal : {n : ℕ} → BridgeSpectrum.Vertices n → BridgeSpectrum.Vertices n
+@MaxwellNetwork.Roots.signal_covariance : ∀ {n : ℕ} (a b : BridgeSpectrum.Vertices n),
+  inner (MaxwellNetwork.Roots.normalizedSignal a) (MaxwellNetwork.Roots.normalizedSignal b) = 1 / ↑n * ∑ i, a i * b i
+@MaxwellNetwork.Roots.step_centered : ∀ {n : ℕ} (hn : 3 ≤ n) {T r : ℝ} (ht : 0 < T) (hr : 0 < r) (hs : r ≤ 1 / 4)
+  (a : BridgeSpectrum.Vertices n),
+  ∑ i, a i = 0 →
+    inner (MaxwellNetwork.Roots.unitMass hn ht)
+        ((MaxwellNetwork.Roots.wellEmbedding hn ht hr hs) (MaxwellNetwork.Roots.normalizedSignal a)) =
+      0
+@MaxwellNetwork.Roots.signalError : {n : ℕ} → 3 ≤ n → ℝ → ℝ → BridgeSpectrum.Vertices n → ℝ
+@MaxwellNetwork.Roots.signal_limit : ∀ {n : ℕ} (hn : 3 ≤ n) {r : ℝ},
+  0 < r →
+    r ≤ 1 / 4 →
+      ∀ (a : BridgeSpectrum.Vertices n),
+        Filter.Tendsto (fun T => MaxwellNetwork.Roots.signalError hn r T a) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
+@MaxwellNetwork.Roots.signal_distance : ∀ {n : ℕ} (hn : 3 ≤ n) {T r : ℝ} (ht : 0 < T) (hr : 0 < r) (hs : r ≤ 1 / 4)
+  (a : BridgeSpectrum.Vertices n),
+  ‖MaxwellNetwork.Roots.response hn ht a -
+        (MaxwellNetwork.Roots.wellEmbedding hn ht hr hs) (MaxwellNetwork.Roots.normalizedSignal a)‖ ≤
+    MaxwellNetwork.Roots.signalError hn r T a
+@MaxwellNetwork.Roots.split_low_signal : ∀ {n : ℕ} {D : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup D]
+  [inst_1 : InnerProductSpace ℝ D] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] {L : D →L[ℝ] H}
+  {s rate : ℝ} (F : BridgeSpectrum.Modes L s n) (k : Fin n),
+  (∀ (i : Fin n), i ≠ k → BridgeSpectrum.lowValue L ↑i = rate) →
+    ∀ (a : BridgeSpectrum.Coeff n),
+      ∃ y, BridgeSpectrum.WeakMode L rate y ∧ (BridgeSpectrum.combine F.v) a = y + a k • F.v k
+@MaxwellNetwork.Roots.positive_signal : ∀ {n : ℕ} {D : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup D]
+  [inst_1 : InnerProductSpace ℝ D] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] {L : D →L[ℝ] H}
+  {s rate : ℝ} (F : BridgeSpectrum.Modes L s n) (k : Fin n),
+  BridgeSpectrum.lowValue L ↑k = 0 →
+    (∀ (i : Fin n), i ≠ k → BridgeSpectrum.lowValue L ↑i = rate) →
+      0 < rate →
+        ∀ {u : D},
+          BridgeSpectrum.WeakMode L 0 u →
+            L u ≠ 0 →
+              F.proj (L u) = L u →
+                ∀ {z : H},
+                  inner (L u) z = 0 →
+                    ∀ (a : BridgeSpectrum.Coeff n),
+                      ∃ y, BridgeSpectrum.WeakMode L rate y ∧ ‖L y - z‖ ≤ ‖L ((BridgeSpectrum.combine F.v) a) - z‖
+@MaxwellNetwork.Roots.response_fit : ∀ {E q m w : ℝ}, 0 ≤ m → E ≤ q * m → E = m - w → 0 ≤ q → q ≤ 1 / 2 → E ≤ 2 * q * w
+@MaxwellNetwork.Roots.leakageFactor : {n : ℕ} → 3 ≤ n → ℝ → ℝ → ℝ
+@MaxwellNetwork.Roots.leakage_limit : ∀ {n : ℕ} (hn : 3 ≤ n) {δ : ℝ},
+  0 < δ → Filter.Tendsto (fun T => MaxwellNetwork.Roots.leakageFactor hn T δ) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
+@MaxwellNetwork.Roots.signal_recover : ∀ {n : ℕ} (hn : 3 ≤ n) {T r δ : ℝ} (ht : 0 < T) (hr : 0 < r) (hs : r ≤ 1 / 4),
+  0 < MaxwellNetwork.Roots.physicalGap hn T →
+    (∀ (j : Fin n),
+        0 < ↑j →
+          BridgeSpectrum.lowValue (MaxwellNetwork.Roots.inclusion hn T) ↑j = MaxwellNetwork.Roots.physicalGap hn T) →
+      MaxwellNetwork.Roots.Localizes hn T r δ →
+        MaxwellNetwork.Roots.leakageFactor hn T δ ≤ 1 / 2 →
+          ∀ {c : ℝ},
+            0 < c →
+              Real.exp ((1 / 4 - δ) / T) * (↑n * c) ≤ 1 / 512 →
+                ∀
+                  (C :
+                    BridgeSpectrum.Comparison (↑(MaxwellNetwork.Roots.inclusion hn T))
+                      (BridgeSpectrum.energy (MaxwellNetwork.Roots.inclusion hn T)) (BridgeSpectrum.completeForm n c)
+                      (1 / 8) (Real.exp ((1 / 4 - δ) / T))),
+                  (∀ (x : ↥(MaxwellNetwork.Roots.formDomain hn T)),
+                      C.P x = (MaxwellNetwork.Roots.readWells hn ht r) x) →
+                    ∀ (a : BridgeSpectrum.Vertices n),
+                      ∑ i, a i = 0 →
+                        ∃ y,
+                          BridgeSpectrum.WeakMode (MaxwellNetwork.Roots.inclusion hn T)
+                              (MaxwellNetwork.Roots.physicalGap hn T) y ∧
+                            ‖(MaxwellNetwork.Roots.inclusion hn T) y -
+                                  (MaxwellNetwork.Roots.wellEmbedding hn ht hr hs)
+                                    (MaxwellNetwork.Roots.normalizedSignal a)‖ ≤
+                              √(2 * MaxwellNetwork.Roots.leakageFactor hn T δ *
+                                  ‖MaxwellNetwork.Roots.normalizedSignal a‖ ^ 2)
+@MaxwellNetwork.Roots.signal_recover_eventually : ∀ {n : ℕ} (hn : 3 ≤ n) {r δ : ℝ} (hr : 0 < r) (hs : r ≤ 1 / 4),
+  ↑n * r ^ 2 < 1 / 32 →
+    0 < δ →
+      (∀ᶠ (T : ℝ) in nhdsWithin 0 (Set.Ioi 0), MaxwellNetwork.Roots.Localizes hn T r δ) →
+        ∀ᶠ (T : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+          ∀ (ht : 0 < T) (a : BridgeSpectrum.Vertices n),
+            ∑ i, a i = 0 →
+              ∃ y,
+                BridgeSpectrum.WeakMode (MaxwellNetwork.Roots.inclusion hn T) (MaxwellNetwork.Roots.physicalGap hn T)
+                    y ∧
+                  ‖(MaxwellNetwork.Roots.inclusion hn T) y -
+                        (MaxwellNetwork.Roots.wellEmbedding hn ht hr hs) (MaxwellNetwork.Roots.normalizedSignal a)‖ ≤
+                    √(2 * MaxwellNetwork.Roots.leakageFactor hn T δ * ‖MaxwellNetwork.Roots.normalizedSignal a‖ ^ 2)
+@MaxwellNetwork.Roots.midpointHeat : {n : ℕ} →
+  (hn : 3 ≤ n) → (T : ℝ) → ℝ → ↥(MaxwellNetwork.Roots.Physical hn T) →L[ℝ] ↥(MaxwellNetwork.Roots.Physical hn T)
+@MaxwellNetwork.Roots.midpoint_contract : ∀ {n : ℕ} (hn : 3 ≤ n) (T s : ℝ) (z : ↥(MaxwellNetwork.Roots.Physical hn T)),
+  ‖(MaxwellNetwork.Roots.midpointHeat hn T s) z‖ ≤ ‖z‖
+@MaxwellNetwork.Roots.midpoint_on_mode : ∀ {n : ℕ} (hn : 3 ≤ n) {T s : ℝ},
+  0 < MaxwellNetwork.Roots.physicalGap hn T →
+    0 ≤ s →
+      ∀ {y : ↥(MaxwellNetwork.Roots.formDomain hn T)},
+        BridgeSpectrum.WeakMode (MaxwellNetwork.Roots.inclusion hn T) (MaxwellNetwork.Roots.physicalGap hn T) y →
+          (MaxwellNetwork.Roots.midpointHeat hn T s) ((MaxwellNetwork.Roots.inclusion hn T) y) =
+            Real.exp (-s) • (MaxwellNetwork.Roots.inclusion hn T) y
+@MaxwellNetwork.Roots.midpointCorrelation : {n : ℕ} →
+  3 ≤ n → ℝ → ℝ → BridgeSpectrum.Vertices n → BridgeSpectrum.Vertices n → ℝ
+@MaxwellNetwork.Roots.contraction_signal_bound : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] (A : H →L[ℝ] H),
+  (∀ (z : H), ‖A z‖ ≤ ‖z‖) →
+    ∀ {x y u v w : H} {p q d t : ℝ},
+      ‖x - u‖ ≤ p →
+        ‖y - v‖ ≤ q →
+          ‖w - v‖ ≤ d → A w = t • w → ‖t‖ ≤ 1 → |inner x (A y) - t * inner u v| ≤ p * (q + ‖v‖) + ‖u‖ * (q + 2 * d)
+@MaxwellNetwork.Roots.maxwell_directional_correlations : ∀ {n : ℕ} (hn : 3 ≤ n) (a b : BridgeSpectrum.Vertices n),
+  ∑ i, b i = 0 →
+    Filter.Tendsto
+      (fun T => ⨆ s, |MaxwellNetwork.Roots.midpointCorrelation hn T (↑s) a b - Real.exp (-↑s) / ↑n * ∑ i, a i * b i|)
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)

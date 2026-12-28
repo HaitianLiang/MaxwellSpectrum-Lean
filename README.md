@@ -17,6 +17,28 @@ The proof also establishes closability of the horizontal gradient
 and the optimal classical Poincaré inequality on its closed domain.
 The time parameter $T$ is the full bridge duration.
 
+Two further results are included. For a doubly transitive family of
+equidistant centres on a flat torus the logarithmic rate is minus half
+the squared distance between centres, under the angular averaging
+hypotheses. In the pinned model the rescaled correlations of directional
+contrasts converge uniformly for all nonnegative times.
+
+## The three entry points
+
+| Paper | Statement | Dependencies |
+| --- | --- | --- |
+| Theorem 1.1 | [maxwell_pinned_end_to_end](ArcPinned.lean#L13) | [Pinned midpoint](verification/MainDependencies.tsv) |
+| Theorem 3.1 | [Angular.angular_reduction](AngularTheorem.lean#L82) | [Angular reduction](verification/AngularDependencies.tsv) |
+| Corollary 8.1 | [maxwell_directional_correlations](SignalHeat.lean#L69) | [Directional response](verification/SignalDependencies.tsv) |
+
+All names in this table are relative to `MaxwellNetwork.Roots`.
+The abstract theorem takes the geometric and form hypotheses in
+[Cover](FlatAngular.lean#L17) and [Averaging](CoreAverage.lean#L20).
+The concrete midpoint proof is independent of this general implication.
+The correlation theorem allows an arbitrary first coefficient vector and
+a zero-sum second vector. See the [proof guide](PROOF-GUIDE.md) for the
+formulation of the separated spectral subspace.
+
 ## What to check first
 
 The main theorem is [MaxwellNetwork.Roots.maxwell_pinned_end_to_end](ArcPinned.lean#L13).
@@ -27,8 +49,7 @@ at a fixed positive duration T. The spectral conclusions then hold for
 all sufficiently small positive T. Both the angle and the spatial variable
 are retained in the midpoint distribution.
 
-[Acceptance.lean](verification/Acceptance.lean) imports only the top-level
-module. It expresses the endpoint ratios, smooth test class, variance and
+[Acceptance.lean](verification/Acceptance.lean) imports the two top-level modules and checks all three statements. It expresses the endpoint ratios, smooth test class, variance and
 energy in integral form and checks existence and uniqueness of the
 probability with the prescribed limits and best rate. It uses uniqueness
 of limits on each measurable set to identify the measure.
@@ -64,14 +85,13 @@ lake env lean --run Replay.lean
 - [Manuscript guide](PROOF-GUIDE.md) lists the mathematical steps, files,
   declaration names and the distinction between the analytic and formal routes.
 - [Source index](verification/Declarations.tsv) contains source paths and line numbers
-  for all 4,338 indexed declarations. [Target dependencies](verification/MainDependencies.tsv)
-  contains just the 1,872 named declarations in the dependency closure, including the target.
+  for all 4,464 indexed declarations. Each dependency table above includes its target.
 - [Verification notes](verification/Verification.md) explain the trust boundary and
   how the logs were generated. [Replay.log](verification/Replay.log) records
   all replay and dependency checks.
 - [Statements.txt](verification/Statements.txt) gives selected signatures and definitions.
   [Axioms.log](verification/Axioms.log) gives the individual axiom reports.
 
-The formal theorem concerns the conditional distribution at one time in the
+The pinned midpoint theorem concerns the conditional distribution at one time in the
 specified family. It makes no claim about a path-space form, a sharp
 multiplicative prefactor, or arbitrary sub-Riemannian manifolds.

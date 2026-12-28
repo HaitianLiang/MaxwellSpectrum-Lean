@@ -56,8 +56,8 @@ on the support radius of a test appears in the time threshold.
 ## Spectral implication, Sections 3 and 7
 
 The manuscript uses a small spatial box, a comparison of the angular
-marginal with wrapped Gaussians and the spectral theorem. The Lean
-proof carries out the concrete implication by a separate variational route.
+marginal with wrapped Gaussians and angular averaging. The Lean
+proof of Theorem 1.1 carries out the concrete implication by a separate variational route.
 
 1. [MassSlow.lean](MassSlow.lean#L63) gives `slow_exponential` using angular
    tests. [MassPassage.lean](MassPassage.lean#L51) proves `trace_exponential`
@@ -75,6 +75,66 @@ proof carries out the concrete implication by a separate variational route.
    graph closure. [ArcPinned.lean](ArcPinned.lean) combines the conditioning
    and the full integral inequalities with these spectral results.
 
-The abstract reduction as formulated in Theorem 3.1 and the correlation
-limit of Section 8 are proved analytically in the article. No separate
-formal verification of these two statements is claimed.
+## Abstract reduction, Theorem 3.1
+
+The entry point is [Angular.angular_reduction](AngularTheorem.lean#L82).
+The inputs are a flat covering in coordinates, at least two centres at
+positive common distance, the complete graph domains and inclusions for
+a family of forms, a subexponential comparison factor and the averaging
+hypotheses for sufficiently small times. Domain and physical Hilbert
+spaces can vary with time.
+
+1. [FlatAngular](FlatAngular.lean) gives the coordinate description.
+   The tests are smooth periodic lifts. Each component samples the
+   lift at a centre plus a standard Gaussian scaled by the square root
+   of one quarter of the duration. Squared gradients are sums over
+   coordinate directions. The unnormalized sum of the component integrals
+   changes the comparison constant by at most the fixed factor n.
+2. [NormalLaw](NormalLaw.lean), [NormalCrossing](NormalCrossing.lean) and
+   [AngularPairs](AngularPairs.lean#L69) rotate two independent standard
+   Gaussian samples and compare shifted densities. The diagonal estimate
+   controls variance, while the off-diagonal cost has the exponent
+   given by one half the squared centre distance divided by duration.
+3. [AngularBumps](AngularBumps.lean#L67) obtains smooth plateau functions by
+   separation of disjoint closed sets. [AngularTail](AngularTail.lean)
+   proves the exponential moment bound and the n-dimensional trial estimates.
+4. [CoreAverage](CoreAverage.lean#L20) states the form assumptions.
+   The physical measure enters via the graph inclusion, the unit constant
+   and the two marginal norm comparisons on angular lifts. For an isometry
+   of the flat torus the orthogonal part of a lift transports the Gaussian
+   samples. The core action only needs the resulting measure-preserving
+   transport. [CoreReduction](CoreReduction.lean#L47) proves the estimates
+   on the domain by continuity. No eigenvalue or spectral projection is
+   part of these inputs.
+5. [Observation](Observation.lean) proves attainment by the parallelogram
+   identity and compactness of finite-dimensional balls.
+   [TwoTransitive](TwoTransitive.lean) proves the constant-diagonal and
+   constant-off-diagonal assertion in the observed coordinates.
+   [ObservedBand](ObservedBand.lean) counts the entire weak eigenspace.
+   [AngularLimit](AngularLimit.lean) takes the small-time limit.
+   [AngularTheorem](AngularTheorem.lean) identifies zero energy with
+   constants. Its `FullBand` statement describes the spectral subspace
+   through an orthonormal family of weak eigenvectors, exhaustion of
+   weak modes below the threshold, and the strict Rayleigh inequality
+   on their entire orthogonal complement in the form domain. It uses
+   this variational characterization throughout.
+
+## Directional response, Corollary 8.1
+
+The entry point is [maxwell_directional_correlations](SignalHeat.lean#L69).
+The time in the heat operator is divided by the actual midpoint gap.
+The supremum is over the subtype of all nonnegative real numbers.
+
+1. [Channel](Channel.lean) defines the cosine response and proves the
+   centre values and convergence to well indicators in the physical
+   L² space. [Signal](Signal.lean) normalizes the indicators and computes
+   the exact pairing of the resulting step functions.
+2. [SignalModes](SignalModes.lean) removes the stationary mode.
+   [SignalFit](SignalFit.lean) uses surjectivity of the well coordinates
+   on the low space and the localization inequality to recover a vector
+   in the gap eigenspace. Its error tends to zero.
+3. [SignalHeat](SignalHeat.lean) uses the implicit Euler limit of
+   [Heat](Heat.lean) for positive time and the identity for zero time.
+   Contraction and the exact exponential action on the gap eigenspace
+   give a uniform bound. Only the second coefficient vector must sum to zero.
+

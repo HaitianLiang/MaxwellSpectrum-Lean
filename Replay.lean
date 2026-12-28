@@ -639,7 +639,25 @@ def proofModules : Array Name := #[
   `ArcWeights,
   `ArcClosure,
   `ArcClosed,
-  `ArcPinned
+  `ArcPinned,
+  `Observation,
+  `TwoTransitive,
+  `ObservedBand,
+  `NormalLaw,
+  `NormalCrossing,
+  `FlatAngular,
+  `AngularPairs,
+  `AngularBumps,
+  `AngularTail,
+  `CoreAverage,
+  `CoreReduction,
+  `AngularLimit,
+  `AngularTheorem,
+  `Channel,
+  `Signal,
+  `SignalModes,
+  `SignalFit,
+  `SignalHeat
 ]
 def dependencies : Array Name := #[
   `Mathlib.Algebra.Order.BigOperators.Ring.Finset,
@@ -785,6 +803,31 @@ def main : IO Unit := do
         namedCount := namedCount + 1
         IO.println s!"Target dependency {name}"
   IO.println s!"Named target dependencies including the target: {namedCount}"
+  for extra in [`MaxwellNetwork.Roots.Angular.angular_reduction, `MaxwellNetwork.Roots.maxwell_directional_correlations] do
+    let targetExtra := extra
+    let mut reachableExtra : Std.HashSet Name := {}
+    let mut frontExtra := #[targetExtra]
+    for _ in [:decls.size + 1] do
+      if frontExtra.isEmpty then break
+      let mut nextExtra := #[]
+      for name in frontExtra do
+        unless reachableExtra.contains name do
+          let some ci := decls[name]? | throw <| IO.userError s!"Missing project constant {name}"
+          reachableExtra := reachableExtra.insert name
+          for dep in ci.getUsedConstantsAsSet do
+            if decls.contains dep && !reachableExtra.contains dep then
+              nextExtra := nextExtra.push dep
+      frontExtra := nextExtra
+    unless frontExtra.isEmpty do throw <| IO.userError "Incomplete dependency traversal"
+    IO.println s!"Project constants in the transitive closure of {targetExtra}: {reachableExtra.size}"
+    let mut namedCountExtra := 0
+    for line in (← IO.FS.lines "Audit.lean") do
+      if line.startsWith "#print axioms " then
+        let name := (line.drop 14).trim.toName
+        if reachableExtra.contains name then
+          namedCountExtra := namedCountExtra + 1
+          IO.println s!"Target dependency {name}"
+    IO.println s!"Named target dependencies including the target: {namedCountExtra}"
   let action : CollectAxioms.M Unit := do
     for (n, _) in decls.toList do
       CollectAxioms.collect n
